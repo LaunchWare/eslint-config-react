@@ -11,6 +11,8 @@
 - **React Hooks:** only `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps`, for now. The plugin's recommended preset also includes React Compiler rules, which this change leaves out.
 - **Unused variables:** typescript-eslint's `no-unused-vars` replaces ESLint's own in `.ts` and `.tsx` files, because ESLint's can misreport TypeScript code. It needs no type information.
 - **Import plugin:** `eslint-plugin-import-x` with the TypeScript resolver. Rule names change from `import/` to `import-x/`, so consumers must update their own overrides and disable comments.
+- **Dependencies:** the plugins, the import resolver and `typescript-eslint` are regular dependencies. `eslint` and `typescript` are the only peers. Flat config passes plugin objects to ESLint directly, so consumers do not need to install them. If a project registers one of these plugins itself from a different installed copy, ESLint can stop with a "Cannot redefine plugin" error; the README explains the fix.
+- **`eslint-config-prettier` is dropped:** nothing uses it, and the new base has no formatting rules for it to turn off. This departs from issue 1, which lists it as a peer.
 - **Test seam:** run ESLint on fixture files with the array `getConfiguration` returns, and check what it reports.
 
 ## Target Design
@@ -23,10 +25,6 @@ The array `getConfiguration` returns, in order:
 4. The LaunchWare entry, with the typescript-eslint parser and the house rules, for `**/*.{ts,tsx}`.
 
 `@eslint/eslintrc`, `eslint-config-airbnb` and `eslint-plugin-import` are no longer used.
-
-## Open Questions
-
-- **Plugins:** should they stay peer dependencies, or become regular dependencies so that consumers install fewer packages?
 
 ## Stories
 
@@ -129,12 +127,14 @@ Adds the TypeScript parser and import resolver, and settles the function's optio
 **I want to** install the package next to current versions of ESLint and TypeScript\
 **So that** I can use it without overriding my package manager
 
-The planned ranges are `eslint` ^9.7, `typescript` >=5.6 <6.1, `typescript-eslint` ^8.56 and `eslint-config-prettier` ^10. Peer dependencies the configuration does not use are removed.
+The peer ranges are `eslint` ^9.7 and `typescript` >=5.6 <6.1. The plugins become regular dependencies, with `typescript-eslint` at ^8.56.
 
 #### Acceptance Criteria
 
 - [ ] The packed package installs with npm and pnpm in an empty project with ESLint 9 and TypeScript 6.0, with no overrides
+- [ ] `eslint` and `typescript` are the only peer dependencies
 - [ ] The package does not list itself as a dependency
+- [ ] The README explains the "Cannot redefine plugin" error and how to fix it
 
 **Spec changes applied:** Installation (ADDED).
 

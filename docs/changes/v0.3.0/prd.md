@@ -24,7 +24,7 @@ The goal is a 0.3.0 release that installs cleanly, reads TypeScript, and keeps L
 - Native flat configs in place of Airbnb's config and `FlatCompat`.
 - React Hooks and React Refresh rules.
 - `.ts` and `.tsx` files linted wherever they are.
-- Peer dependency ranges that match released versions.
+- ESLint and TypeScript as the only peer dependencies, with ranges that match released versions.
 - A working CommonJS entry point.
 - Fixture tests.
 
