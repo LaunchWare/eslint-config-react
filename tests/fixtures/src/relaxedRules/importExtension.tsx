@@ -1,3 +1,3 @@
 import { accent } from "./palette.js"
 
-export const color = accent
+export const importExtension = accent

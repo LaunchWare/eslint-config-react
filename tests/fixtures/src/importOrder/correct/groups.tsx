@@ -11,4 +11,4 @@ import { sibling } from "./sibling.js"
 
 import { index } from "./index.js"
 
-export const all = [path, react, eslint, globals, parent, sibling, index]
+export const groups = [path, react, eslint, globals, parent, sibling, index]

@@ -3,7 +3,7 @@ import path from "node:path"
 
 import { describe, expect, test } from "vitest"
 
-import { reportsRule, sourceDirectory } from "./lint-fixture.js"
+import { reportsRule, sourceDirectory } from "./reportsRule.js"
 
 const fixturesIn = (directory: string) =>
   readdirSync(path.join(sourceDirectory, directory))
@@ -11,11 +11,11 @@ const fixturesIn = (directory: string) =>
     .map((file) => path.join(directory, file))
 
 describe("import order", () => {
-  test.each(fixturesIn("import-order/correct"))("accepts %s", async (fixture) => {
+  test.each(fixturesIn("importOrder/correct"))("accepts %s", async (fixture) => {
     expect(await reportsRule(fixture, "import/order")).toBe(false)
   })
 
-  test.each(fixturesIn("import-order/incorrect"))("reports %s", async (fixture) => {
+  test.each(fixturesIn("importOrder/incorrect"))("reports %s", async (fixture) => {
     expect(await reportsRule(fixture, "import/order")).toBe(true)
   })
 })

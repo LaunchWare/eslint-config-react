@@ -1,4 +1,4 @@
 import react from "react"
 import globals from "globals"
 
-export const all = [react, globals]
+export const noBlankLineAfterReact = [react, globals]

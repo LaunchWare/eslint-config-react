@@ -1,3 +1,3 @@
 import { accent } from "./palette.js"
 
-export const primary = accent
+export const importCycle = accent
