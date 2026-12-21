@@ -48,7 +48,7 @@ Each story blocks the next, because nearly all of them edit the configuration or
 #### Acceptance Criteria
 
 - [ ] Tests cover import order, the relaxed rules, accessibility and JSX file names, as they behave today
-- [ ] The tests check the built package, loaded by its own name
+- [x] The tests check the built package, loaded by its own name
 - [ ] The tests run on every pull request, and a failing test stops a release
 
 **Tracker item:** [Issue 3](https://github.com/LaunchWare/eslint-config-react/issues/3)

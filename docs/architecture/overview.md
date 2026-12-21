@@ -30,7 +30,11 @@ No parser is set, so ESLint uses its default, Espree.
 
 Started by hand. It installs dependencies, builds, publishes to npm, and creates a GitHub release named after the version in `package.json`.
 
-There are no automated tests, and no workflow runs on pull requests.
+### Tests (`tests/`)
+
+`pnpm test` builds the package and then runs Vitest. `tests/fixtures/` is a small project with its own ESLint config file, which loads the package by name, so the tests check the built package and not the source. Each test runs ESLint on fixture files and checks which rules it reports.
+
+No workflow runs the tests.
 
 ## Contracts
 

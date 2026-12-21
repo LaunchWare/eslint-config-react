@@ -65,7 +65,7 @@ In files the house rules apply to, the configuration SHALL allow:
 
 ### Requirement: Import order
 
-In files the house rules apply to, imports SHALL be grouped in this order: built-in, external, internal, parent, sibling, index. Groups SHALL be separated by a blank line and sorted alphabetically, ignoring case, with `react` before other external packages.
+In files the house rules apply to, imports SHALL be grouped in this order: built-in, external, internal, parent, sibling, index. Groups SHALL be separated by a blank line and sorted alphabetically, ignoring case, with `react` before other external packages and separated from them by a blank line.
 
 #### Scenario: React after another package
 
