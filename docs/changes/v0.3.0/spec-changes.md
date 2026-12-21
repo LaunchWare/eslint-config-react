@@ -26,7 +26,7 @@ The package SHALL load with both `import` and `require`, and give the same `getC
 
 ### ADDED Requirement: Installation
 
-The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide. It SHALL support Node 20.19 and later in the 20.x line, and Node 22.12 and later.
+The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide. It SHALL support Node 22.12 and later.
 
 #### Scenario: A new project
 
@@ -123,6 +123,32 @@ The house rules SHALL apply to every `.ts` and `.tsx` file in the project. The b
 - **Given** a file `scripts/build.js`
 - **When** ESLint runs
 - **Then** the file is checked against the base ruleset only
+
+### MODIFIED Requirement: Relaxed rules
+
+In files the house rules apply to, the configuration SHALL allow:
+
+- variable shadowing, use before definition, and names that start or end with an underscore
+- statements with or without semicolons
+- components without `prop-types`, JSX without importing React, and spreading props
+- file extensions in imports, files with a single named export, and import cycles
+- a default import named like one of the module's named exports, and a named export read through the default import
+
+#### Scenario: Spreading props
+
+- **Given** a component under `src/` that renders `<div {...props} />` without importing React
+- **When** ESLint runs
+- **Then** it reports neither the spread nor the missing import
+
+### MODIFIED Requirement: Import order
+
+In files the house rules apply to, imports SHALL be grouped in this order: built-in, external, internal, parent, sibling, index. Groups SHALL be separated by a blank line and sorted alphabetically, ignoring case, with `react` before other external packages and separated from them by a blank line.
+
+#### Scenario: React after another package
+
+- **Given** a file under `src/` that imports `zod` and then `react`
+- **When** ESLint runs
+- **Then** it reports that `react` should come first
 
 ### MODIFIED Requirement: JSX file names
 

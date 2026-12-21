@@ -37,6 +37,7 @@ The goal is a 0.3.0 release that installs cleanly, reads TypeScript, and keeps L
 - **A dependency on `@launchware/eslint-config-node`.** This package uses the same plugins directly.
 - **ESLint 10 support.** `eslint-plugin-react` and `eslint-plugin-jsx-a11y` do not accept it yet, so npm refuses to install them next to it without an override. A later change can add it.
 - **TypeScript 7 support.** typescript-eslint does not accept it yet.
+- **Node 20 support.** Node 20 reached its end of life in April 2026. 0.3.0 needs Node 22.12 or later.
 - **React Compiler rules.** Only the two long-standing Hooks rules are enabled for now.
 - **New house rules.** The [current choices](../../decisions/20250517-house-rules-over-airbnb.md) stay. The base ruleset does change: it gains typescript-eslint's recommended rules, such as `no-explicit-any`, and loses Airbnb's.
 - **Replacements for Airbnb's other rules.** Rules that only Airbnb turned on, such as `react/destructuring-assignment`, are no longer enforced.
@@ -101,6 +102,7 @@ Work with both `import` and `require`.
   - Import rules change prefix.
   - Airbnb's rules are gone, and typescript-eslint's recommended rules, the Hooks rules and the React Refresh rule are new.
   - TypeScript files outside `src/` are now linted, including generated ones.
+  - Node 20 is no longer supported.
 
 ## Milestones
 
