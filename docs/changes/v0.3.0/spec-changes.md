@@ -50,6 +50,22 @@ The configuration SHALL parse TypeScript syntax in `.ts` and `.tsx` files. It SH
 - **When** ESLint runs
 - **Then** the file is linted like any other
 
+### ADDED Requirement: Valid TypeScript
+
+The configuration SHALL NOT report a type name as an undefined variable, or function overloads as redeclarations, in `.ts` and `.tsx` files.
+
+#### Scenario: A global type
+
+- **Given** a `.ts` file that declares a parameter of type `NodeJS.Timeout`
+- **When** ESLint runs
+- **Then** it does not report `NodeJS` as undefined
+
+#### Scenario: Function overloads
+
+- **Given** a `.ts` file that declares two overloads of `format` and then its implementation
+- **When** ESLint runs
+- **Then** it does not report `format` as already defined
+
 ### ADDED Requirement: Import resolution
 
 The configuration SHALL resolve imports the way TypeScript does, including path aliases, and report imports that do not resolve.
@@ -92,9 +108,47 @@ The house rules SHALL apply to every `.ts` and `.tsx` file in the project. The b
 - **When** ESLint runs
 - **Then** the file is checked against the base ruleset only
 
+### ADDED Requirement: Ignored files
+
+The configuration SHALL NOT ignore any files itself. Files a project ignores in its own ESLint config file SHALL stay ignored.
+
+#### Scenario: A generated file
+
+- **Given** a generated file `src/routeTree.gen.ts` and a project that does not ignore it
+- **When** ESLint runs
+- **Then** the file is linted like any other
+
+#### Scenario: A generated file the project ignores
+
+- **Given** a project whose ESLint config file has an entry with only `ignores: ["**/*.gen.ts"]`
+- **When** ESLint runs
+- **Then** `src/routeTree.gen.ts` is not linted
+
+### ADDED Requirement: Globals in JavaScript files
+
+The configuration SHALL treat Node's globals as defined in `.js`, `.mjs` and `.cjs` files.
+
+#### Scenario: A build script
+
+- **Given** a file `scripts/build.js` that reads `process.env` and calls `console.log`
+- **When** ESLint runs
+- **Then** it reports neither `process` nor `console` as undefined
+
 ### MODIFIED Requirement: Base ruleset
 
-The configuration SHALL enforce the recommended rules of ESLint and of its React and accessibility plugins, except where a house rule differs. It SHALL NOT enforce formatting.
+The configuration SHALL enforce the recommended rules of ESLint and of its import, React and accessibility plugins, except where a house rule differs. In `.ts` and `.tsx` files it SHALL also enforce typescript-eslint's recommended rules. It SHALL NOT enforce formatting.
+
+#### Scenario: An explicit any
+
+- **Given** a `.ts` file that declares a parameter of type `any`
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-explicit-any`
+
+#### Scenario: A CommonJS script
+
+- **Given** a file `scripts/build.cjs` that calls `require("node:path")`
+- **When** ESLint runs
+- **Then** it does not report `@typescript-eslint/no-require-imports`
 
 #### Scenario: A list without keys
 
@@ -110,7 +164,7 @@ The configuration SHALL enforce the recommended rules of ESLint and of its React
 
 ### ADDED Requirement: React Hooks
 
-The configuration SHALL report Hooks that are called in a way React does not allow, and Hook dependency lists that leave out a value the Hook uses. It SHALL NOT enable React Compiler rules.
+The configuration SHALL report, as errors, Hooks that are called in a way React does not allow, and Hook dependency lists that leave out a value the Hook uses. It SHALL NOT enable React Compiler rules.
 
 #### Scenario: A Hook inside a condition
 
@@ -122,11 +176,11 @@ The configuration SHALL report Hooks that are called in a way React does not all
 
 - **Given** a component whose `useEffect` reads a prop that is not in its dependency list
 - **When** ESLint runs
-- **Then** it reports `react-hooks/exhaustive-deps`
+- **Then** it reports `react-hooks/exhaustive-deps` as an error, and the lint run fails
 
 ### ADDED Requirement: React Refresh
 
-The configuration SHALL report files whose exports stop React Refresh from updating a component in place.
+The configuration SHALL report, as an error, files whose exports stop React Refresh from updating a component in place.
 
 #### Scenario: A component exported with a helper function
 
