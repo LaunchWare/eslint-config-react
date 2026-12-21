@@ -8,7 +8,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 - **Consuming projects** import the package in their ESLint config file. ESLint 9 runs the result.
 - **npm** hosts the package as `@launchware/eslint-config-react`.
-- **GitHub Actions** builds and publishes it.
+- **GitHub Actions** tests, builds and publishes it.
 
 ## Components
 
@@ -28,13 +28,11 @@ No parser is set, so ESLint uses its default, Espree.
 
 ### Release (`.github/workflows/release.yml`)
 
-Started by hand. It installs dependencies, builds, publishes to npm, and creates a GitHub release named after the version in `package.json`.
+Started by hand. It installs dependencies, builds, runs the tests, publishes to npm, and creates a GitHub release named after the version in `package.json`.
 
 ### Tests (`tests/`)
 
-`pnpm test` builds the package and then runs Vitest. `tests/fixtures/` is a small project with its own ESLint config file, which loads the package by name, so the tests check the built package and not the source. Each test runs ESLint on fixture files and checks which rules it reports.
-
-No workflow runs the tests.
+`pnpm test` builds the package and then runs Vitest. `tests/fixtures/` is a small project with its own ESLint config file, which loads the package by name, so the tests check the built package and not the source. Each test runs ESLint on fixture files and checks which rules it reports. The tests run on every pull request (`.github/workflows/test.yml`) and before a release is published.
 
 ## Contracts
 
