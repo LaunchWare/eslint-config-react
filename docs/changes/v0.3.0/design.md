@@ -13,7 +13,7 @@
 - **typescript-eslint's rules:** its recommended rules are limited to `.ts` and `.tsx` files. Its own entries have no such limit, and one of them also matches `.mts` and `.cts` files, which would make ESLint lint them.
 - **Import plugin:** `eslint-plugin-import-x` with the TypeScript resolver. Rule names change from `import/` to `import-x/`.
 - **`eslint-config-prettier` is dropped:** nothing uses it, and the new base has no formatting rules for it to turn off. This departs from issue 1, which lists it as a peer.
-- **Node versions:** `^20.19.0 || >=22.12.0`, declared in `engines`. `eslint-plugin-react-refresh` 0.5 is only an ES module, and older versions of Node cannot `require` one.
+- **Node versions:** `>=22.12.0`, declared in `engines`. Node 20 reached its end of life in April 2026, and Vitest 5, which runs the tests, does not support it. `eslint-plugin-react-refresh` 0.5 is only an ES module, and Node 22 before 22.12 cannot `require` one.
 - **Test seam:** the built package, loaded by its own name. Tests run ESLint on fixture files with the array `getConfiguration` returns, and check what it reports. The runner is Vitest.
 - **Continuous integration:** a new workflow runs the tests on every pull request, and the release workflow runs them before it publishes. An install check uses the packed package with npm and pnpm, at both ends of the supported versions.
 
@@ -134,7 +134,7 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 - [ ] It does the same on the latest ESLint 9 with TypeScript 6.0
 - [ ] `eslint` and `typescript` are the only packages a project has to provide
 - [ ] The package does not list itself as a dependency
-- [ ] The package declares the Node versions it supports: `^20.19.0 || >=22.12.0`
+- [ ] The package declares the Node versions it supports: `>=22.12.0`
 - [ ] The README shows which versions of ESLint and TypeScript to install
 - [ ] The README explains the "Cannot redefine plugin" error and how to fix it
 

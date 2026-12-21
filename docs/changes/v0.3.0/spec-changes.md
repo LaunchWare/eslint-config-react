@@ -26,7 +26,7 @@ The package SHALL load with both `import` and `require`, and give the same `getC
 
 ### ADDED Requirement: Installation
 
-The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide. It SHALL support Node 20.19 and later in the 20.x line, and Node 22.12 and later.
+The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide. It SHALL support Node 22.12 and later.
 
 #### Scenario: A new project
 
