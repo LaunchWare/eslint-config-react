@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 
-import { lintFixture } from "./lint-fixture.js"
+import { reportsRule } from "./lint-fixture.js"
 
 // The import cycle and the default imports go through a JavaScript module, because the import
 // plugin does not look inside TypeScript modules.
@@ -28,6 +28,6 @@ describe("relaxed rules", () => {
       "import/no-named-as-default-member",
     ],
   ])("allows %s", async (_description, fixture, rule) => {
-    expect(await lintFixture(`relaxed-rules/${fixture}`)).not.toContain(rule)
+    expect(await reportsRule(`relaxed-rules/${fixture}`, rule)).toBe(false)
   })
 })

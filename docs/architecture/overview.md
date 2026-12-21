@@ -32,7 +32,7 @@ Started by hand. It installs dependencies, builds, runs the tests, publishes to 
 
 ### Tests (`tests/`)
 
-`pnpm test` builds the package and then runs Vitest. `tests/fixtures/` is a small project with its own ESLint config file, which loads the package by name, so the tests check the built package and not the source. Each test runs ESLint on fixture files and checks which rules it reports. The tests run on every pull request (`.github/workflows/test.yml`) and before a release is published.
+`pnpm test` builds the package and then runs Vitest. `tests/fixtures/` is a small project with its own ESLint config file, which loads the package by name, so the tests check the built package and not the source. Each test runs ESLint on fixture files and checks which rules it reports. A test fails if the configuration has no setting for the rule it names. The tests run on every pull request (`.github/workflows/test.yml`) and before a release is published.
 
 ## Contracts
 

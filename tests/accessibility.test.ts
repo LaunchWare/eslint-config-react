@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest"
 
-import { lintFixture } from "./lint-fixture.js"
+import { reportsRule } from "./lint-fixture.js"
 
 describe("accessibility", () => {
   test("reports an image without alternative text", async () => {
-    expect(await lintFixture("accessibility/image-without-alt.tsx")).toContain("jsx-a11y/alt-text")
+    expect(await reportsRule("accessibility/image-without-alt.tsx", "jsx-a11y/alt-text")).toBe(true)
   })
 
   test("accepts an image with alternative text", async () => {
-    expect(await lintFixture("accessibility/image-with-alt.tsx")).not.toContain("jsx-a11y/alt-text")
+    expect(await reportsRule("accessibility/image-with-alt.tsx", "jsx-a11y/alt-text")).toBe(false)
   })
 })

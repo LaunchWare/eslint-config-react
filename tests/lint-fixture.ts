@@ -13,18 +13,26 @@ const eslint = new ESLint({
 })
 
 /**
- * Lints one fixture and returns the id of every rule it reports.
+ * Lints one fixture and says whether `rule` is reported.
  * `fixture` is a path relative to the fixture project's `src/`.
  */
-export const lintFixture = async (fixture: string) => {
-  const [result] = await eslint.lintFiles([path.join(sourceDirectory, fixture)])
+export const reportsRule = async (fixture: string, rule: string) => {
+  const file = path.join(sourceDirectory, fixture)
 
-  // An ignored or unparsable file reports no rules. Without this check, a test that expects a rule
-  // not to be reported would pass without the rule having run.
+  // A rule that is not in the configuration is never reported. Without this check, a test that
+  // expects a rule not to be reported would still pass after the rule is renamed or removed.
+  const config = await eslint.calculateConfigForFile(file)
+  if (config?.rules?.[rule] === undefined) {
+    throw new Error(`${fixture}: the configuration has no setting for ${rule}`)
+  }
+
+  const [result] = await eslint.lintFiles([file])
+
+  // An ignored or unparsable file reports no rules, so it would hide a missing report the same way.
   const unchecked = result.messages.filter(({ ruleId }) => ruleId === null)
   if (unchecked.length > 0) {
     throw new Error(`${fixture}: ${unchecked.map(({ message }) => message).join("\n")}`)
   }
 
-  return result.messages.map(({ ruleId }) => ruleId)
+  return result.messages.some(({ ruleId }) => ruleId === rule)
 }
