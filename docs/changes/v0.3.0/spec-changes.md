@@ -26,7 +26,7 @@ The package SHALL load with both `import` and `require`, and give the same `getC
 
 ### ADDED Requirement: Installation
 
-The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide.
+The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide. It SHALL support Node 20.19 and later in the 20.x line, and Node 22.12 and later.
 
 #### Scenario: A new project
 
@@ -49,6 +49,22 @@ The configuration SHALL parse TypeScript syntax in `.ts` and `.tsx` files. It SH
 - **Given** a `.ts` file that no `tsconfig.json` includes
 - **When** ESLint runs
 - **Then** the file is linted like any other
+
+### ADDED Requirement: TypeScript rules
+
+The configuration SHALL enforce typescript-eslint's recommended rules in `.ts` and `.tsx` files, except where a house rule differs. It SHALL NOT apply them to other files.
+
+#### Scenario: An explicit any
+
+- **Given** a `.ts` file that declares a parameter of type `any`
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-explicit-any`
+
+#### Scenario: A CommonJS script
+
+- **Given** a file `scripts/build.cjs` that calls `require("node:path")`
+- **When** ESLint runs
+- **Then** it does not report `@typescript-eslint/no-require-imports`
 
 ### ADDED Requirement: Valid TypeScript
 
@@ -108,6 +124,16 @@ The house rules SHALL apply to every `.ts` and `.tsx` file in the project. The b
 - **When** ESLint runs
 - **Then** the file is checked against the base ruleset only
 
+### MODIFIED Requirement: JSX file names
+
+In files the house rules apply to, JSX SHALL be reported unless the file extension is `.jsx` or `.tsx`.
+
+#### Scenario: JSX in a .ts file
+
+- **Given** a file `src/button.ts` that contains JSX
+- **When** ESLint runs
+- **Then** it reports a parsing error
+
 ### ADDED Requirement: Ignored files
 
 The configuration SHALL NOT ignore any files itself. Files a project ignores in its own ESLint config file SHALL stay ignored.
@@ -136,19 +162,7 @@ The configuration SHALL treat Node's globals as defined in `.js`, `.mjs` and `.c
 
 ### MODIFIED Requirement: Base ruleset
 
-The configuration SHALL enforce the recommended rules of ESLint and of its import, React and accessibility plugins, except where a house rule differs. In `.ts` and `.tsx` files it SHALL also enforce typescript-eslint's recommended rules. It SHALL NOT enforce formatting.
-
-#### Scenario: An explicit any
-
-- **Given** a `.ts` file that declares a parameter of type `any`
-- **When** ESLint runs
-- **Then** it reports `@typescript-eslint/no-explicit-any`
-
-#### Scenario: A CommonJS script
-
-- **Given** a file `scripts/build.cjs` that calls `require("node:path")`
-- **When** ESLint runs
-- **Then** it does not report `@typescript-eslint/no-require-imports`
+The configuration SHALL enforce the recommended rules of ESLint and of its import, React and accessibility plugins, except where a house rule differs. It SHALL NOT enforce formatting.
 
 #### Scenario: A list without keys
 
