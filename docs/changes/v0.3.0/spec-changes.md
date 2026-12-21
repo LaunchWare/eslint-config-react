@@ -1,0 +1,135 @@
+# Spec Changes: v0.3.0
+
+The exact edits this change makes to the capability specs. Each entry carries the full text it will have in the spec.
+
+## capabilities/react-lint-configuration.md
+
+### MODIFIED Requirement: Configuration function
+
+The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDir` (required), the directory that holds the project's `tsconfig.json`, and `project`, the path or paths of the TypeScript config files used to resolve imports.
+
+#### Scenario: Adding the configuration to a project
+
+- **Given** an ESLint config file that loads `getConfiguration`
+- **When** it calls the function with its root directory and spreads `configs.recommended` into its exported array
+- **Then** ESLint applies the shared rules to the project
+
+### ADDED Requirement: Module systems
+
+The package SHALL load with both `import` and `require`, and give the same `getConfiguration` function either way.
+
+#### Scenario: A CommonJS config file
+
+- **Given** an ESLint config file named `eslint.config.cjs`
+- **When** it calls `require("@launchware/eslint-config-react")`
+- **Then** it gets `getConfiguration`
+
+### ADDED Requirement: Installation
+
+The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide.
+
+#### Scenario: A new project
+
+- **Given** an empty project with ESLint 9 and TypeScript 6.0
+- **When** a developer installs the package with npm or pnpm
+- **Then** the install succeeds with no overrides, and ESLint runs without any plugin being installed separately
+
+### ADDED Requirement: TypeScript syntax
+
+The configuration SHALL parse TypeScript syntax in `.ts` and `.tsx` files. It SHALL NOT enable rules that need type information.
+
+#### Scenario: A type declaration
+
+- **Given** a file `src/user.ts` that declares a type and uses it in a function signature
+- **When** ESLint runs
+- **Then** it reports no parsing error
+
+#### Scenario: A file outside every tsconfig.json
+
+- **Given** a `.ts` file that no `tsconfig.json` includes
+- **When** ESLint runs
+- **Then** the file is linted like any other
+
+### ADDED Requirement: Import resolution
+
+The configuration SHALL resolve imports the way TypeScript does, including path aliases, and report imports that do not resolve.
+
+#### Scenario: A path alias
+
+- **Given** a `tsconfig.json` that maps `@/*` to `src/*`
+- **When** a file imports `@/user` and `src/user.ts` exists
+- **Then** ESLint does not report the import
+
+### ADDED Requirement: Unused variables
+
+The configuration SHALL report unused variables in `.ts` and `.tsx` files, and SHALL count use in a type as use.
+
+#### Scenario: An unused variable
+
+- **Given** a `.ts` file that declares a variable and never uses it
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-unused-vars`, and does not also report `no-unused-vars`
+
+#### Scenario: An import used only as a type
+
+- **Given** a `.ts` file that imports a type and uses it only in a function signature
+- **When** ESLint runs
+- **Then** it does not report the import as unused
+
+### MODIFIED Requirement: Linted files
+
+The house rules SHALL apply to every `.ts` and `.tsx` file in the project. The base ruleset SHALL apply to those files and to every `.js`, `.mjs` and `.cjs` file.
+
+#### Scenario: A component in a nested package
+
+- **Given** a file `packages/web/src/Button.tsx` and a config file at the repository root
+- **When** ESLint runs
+- **Then** the file is checked against the base ruleset and the house rules
+
+#### Scenario: A JavaScript file
+
+- **Given** a file `scripts/build.js`
+- **When** ESLint runs
+- **Then** the file is checked against the base ruleset only
+
+### MODIFIED Requirement: Base ruleset
+
+The configuration SHALL enforce the recommended rules of ESLint and of its React and accessibility plugins, except where a house rule differs. It SHALL NOT enforce formatting.
+
+#### Scenario: A list without keys
+
+- **Given** a component that renders a list of elements with no `key`
+- **When** ESLint runs
+- **Then** it reports `react/jsx-key`
+
+#### Scenario: Double quotes
+
+- **Given** a file that uses double quotes
+- **When** ESLint runs
+- **Then** it does not report the quote style
+
+### ADDED Requirement: React Hooks
+
+The configuration SHALL report Hooks that are called in a way React does not allow, and Hook dependency lists that leave out a value the Hook uses. It SHALL NOT enable React Compiler rules.
+
+#### Scenario: A Hook inside a condition
+
+- **Given** a component that calls `useState` inside an `if` statement
+- **When** ESLint runs
+- **Then** it reports `react-hooks/rules-of-hooks`
+
+#### Scenario: A missing dependency
+
+- **Given** a component whose `useEffect` reads a prop that is not in its dependency list
+- **When** ESLint runs
+- **Then** it reports `react-hooks/exhaustive-deps`
+
+### ADDED Requirement: React Refresh
+
+The configuration SHALL report files whose exports stop React Refresh from updating a component in place.
+
+#### Scenario: A component exported with a helper function
+
+- **Given** a `.tsx` file that exports both a component and a helper function
+- **When** ESLint runs
+- **Then** it reports `react-refresh/only-export-components`

@@ -1,0 +1,46 @@
+# Architecture
+
+One TypeScript module that assembles third-party ESLint configs and LaunchWare's own rules into a single flat config array, built with Rollup and published to npm.
+
+Current state only. Rationale lives in [decisions](../decisions/); planned work lives in [changes](../changes/).
+
+## Context
+
+- **Consuming projects** import the package in their ESLint config file. ESLint 9 runs the result.
+- **npm** hosts the package as `@launchware/eslint-config-react`.
+- **GitHub Actions** builds and publishes it.
+
+## Components
+
+### Configuration (`src/index.ts`)
+
+`getConfiguration` builds the array in this order. Later entries win.
+
+1. ESLint's recommended rules, from `@eslint/js`.
+2. Airbnb's config, translated by `FlatCompat` from `@eslint/eslintrc`. This becomes 15 entries, which register the `import`, `react` and `jsx-a11y` plugins.
+3. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules, browser globals and parser options.
+
+No parser is set, so ESLint uses its default, Espree.
+
+### Build (`rollup.config.mjs`)
+
+`pnpm build` compiles the module twice, with source maps: an ES module in `dist/esm/index.js` and a CommonJS file in `dist/cjs/index.js`. Dependencies stay as imports and are not bundled. Type declarations are not produced.
+
+### Release (`.github/workflows/release.yml`)
+
+Started by hand. It installs dependencies, builds, publishes to npm, and creates a GitHub release named after the version in `package.json`.
+
+There are no automated tests, and no workflow runs on pull requests.
+
+## Contracts
+
+- **Function:** `getConfiguration({ tsconfigRootDirectory, project, allowDefaultProject })` returns `{ meta: { name, version }, configs: { recommended } }`. Behavior is in the [capability spec](../product/capabilities/react-lint-configuration.md).
+- **Entry points:** the `exports` field in `package.json` maps `import` to the ES module and `require` to the CommonJS file. Only `import` works. Node treats the CommonJS file as an ES module because the package sets `"type": "module"`, so `require` throws.
+- **Peer dependencies:** consumers provide ESLint, TypeScript, and the Airbnb config and plugins listed in `package.json`.
+
+## Invariants
+
+No tool enforces these.
+
+- The LaunchWare entry comes last in the array, so house rules win over the base ruleset.
+- `meta.version` in `src/index.ts` matches the version in `package.json`. Both are edited by hand.

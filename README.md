@@ -1,28 +1,38 @@
 # LaunchWare's eslint-config-react
 
-This is the default eslint configuration for LaunchWare's React projects.
+This is the default ESLint configuration for LaunchWare's React projects. It uses ESLint's flat config format.
+
+> **Version 0.2.0 cannot be installed from npm.** It was published with a dependency that npm and pnpm reject. [Issue 1](https://github.com/LaunchWare/eslint-config-react/issues/1) tracks the fix, planned for 0.3.0.
 
 ## Installation
 
 ```bash
-yarn add -D @launchware/eslint-config-react
+pnpm add -D @launchware/eslint-config-react
 ```
 
 ## Usage
 
-You need to add the following to your `eslint.config.js` (or equivalent) file:
+Add the following to your `eslint.config.mjs` (or equivalent) file:
 
 ```javascript
-const launchEslint = require("@launchware/eslint-config-node")
+import { getConfiguration } from "@launchware/eslint-config-react"
 
-module.exports = [
+const launchware = getConfiguration({
+  // the directory that contains your tsconfig.json
+  tsconfigRootDirectory: import.meta.dirname,
+})
+
+export default [
   // ... existing ESLint configs
-  ...launchEslint.default.configs.recommended,
-  {
-    settings: {
-      "files": ["**/*.{ts}"],
-      "import/resolver": { typescript: { project: "./tsconfig.test.json" } },
-    },
-  },
+  ...launchware.configs.recommended,
 ]
 ```
+
+The package must be loaded with `import`. Loading it with `require` does not work in 0.2.0.
+
+## Documentation
+
+- [Product overview](docs/product/overview.md): what the package does, and its known limitations
+- [What the configuration enforces](docs/product/capabilities/react-lint-configuration.md)
+- [Architecture](docs/architecture/overview.md)
+- [Decisions](docs/decisions/)
