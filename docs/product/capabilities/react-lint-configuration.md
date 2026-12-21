@@ -1,0 +1,94 @@
+# React Lint Configuration
+
+Gives a React project LaunchWare's shared lint rules through one function call in its ESLint config file.
+
+The configuration is an ESLint flat config array: a base ruleset followed by LaunchWare's house rules. The reasons for the choices are in the [decisions](../../decisions/).
+
+## Requirements
+
+### Requirement: Configuration function
+
+The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDirectory` (required), `project` and `allowDefaultProject`, and pass them on as parser options. ESLint's default parser, which the configuration uses, ignores them.
+
+#### Scenario: Adding the configuration to a project
+
+- **Given** an ES module ESLint config file that imports `getConfiguration`
+- **When** it calls the function with its root directory and spreads `configs.recommended` into its exported array
+- **Then** ESLint applies the shared rules to the project
+
+### Requirement: Linted files
+
+The house rules SHALL apply to `.ts` and `.tsx` files under `src/`, relative to the project's ESLint config file. The base ruleset SHALL apply to those files and to every `.js`, `.mjs` and `.cjs` file.
+
+#### Scenario: A component under src
+
+- **Given** a component in `src/Button.tsx`
+- **When** ESLint runs
+- **Then** the file is checked against the base ruleset and the house rules
+
+#### Scenario: A JavaScript file
+
+- **Given** a file `scripts/build.js`
+- **When** ESLint runs
+- **Then** the file is checked against the base ruleset only
+
+#### Scenario: A TypeScript file outside src
+
+- **Given** a file `packages/web/src/Button.tsx` and a config file at the repository root
+- **When** ESLint runs with no other matching entry
+- **Then** the file is not linted
+
+### Requirement: Base ruleset
+
+The configuration SHALL enforce ESLint's recommended rules and Airbnb's React ruleset, except where a house rule differs.
+
+#### Scenario: An Airbnb rule is broken
+
+- **Given** a component under `src/` that reads `props.name` without destructuring
+- **When** ESLint runs
+- **Then** it reports `react/destructuring-assignment`
+
+### Requirement: Relaxed rules
+
+In files the house rules apply to, the configuration SHALL allow:
+
+- variable shadowing, use before definition, and names that start or end with an underscore
+- statements with or without semicolons
+- components without `prop-types`, JSX without importing React, and spreading props
+- file extensions in imports, files with a single named export, and import cycles
+
+#### Scenario: Spreading props
+
+- **Given** a component under `src/` that renders `<div {...props} />` without importing React
+- **When** ESLint runs
+- **Then** it reports neither the spread nor the missing import
+
+### Requirement: Import order
+
+In files the house rules apply to, imports SHALL be grouped in this order: built-in, external, internal, parent, sibling, index. Groups SHALL be separated by a blank line and sorted alphabetically, ignoring case, with `react` before other external packages.
+
+#### Scenario: React after another package
+
+- **Given** a file under `src/` that imports `zod` and then `react`
+- **When** ESLint runs
+- **Then** it reports that `react` should come first
+
+### Requirement: JSX file names
+
+In files the house rules apply to, JSX SHALL be reported unless the file extension is `.jsx` or `.tsx`.
+
+#### Scenario: JSX in a .ts file
+
+- **Given** a file `src/button.ts` that contains JSX
+- **When** ESLint runs
+- **Then** it reports `react/jsx-filename-extension`
+
+### Requirement: Accessibility
+
+The configuration SHALL report common accessibility mistakes in JSX.
+
+#### Scenario: Image without alternative text
+
+- **Given** a component under `src/` that renders `<img>` with no `alt`
+- **When** ESLint runs
+- **Then** it reports `jsx-a11y/alt-text`
