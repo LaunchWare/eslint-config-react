@@ -60,6 +60,22 @@ The configuration SHALL resolve imports the way TypeScript does, including path 
 - **When** a file imports `@/user` and `src/user.ts` exists
 - **Then** ESLint does not report the import
 
+### ADDED Requirement: Unused variables
+
+The configuration SHALL report unused variables in `.ts` and `.tsx` files, and SHALL count use in a type as use.
+
+#### Scenario: An unused variable
+
+- **Given** a `.ts` file that declares a variable and never uses it
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-unused-vars`, and does not also report `no-unused-vars`
+
+#### Scenario: An import used only as a type
+
+- **Given** a `.ts` file that imports a type and uses it only in a function signature
+- **When** ESLint runs
+- **Then** it does not report the import as unused
+
 ### MODIFIED Requirement: Linted files
 
 The house rules SHALL apply to every `.ts` and `.tsx` file in the project. The base ruleset SHALL apply to those files and to every `.js`, `.mjs` and `.cjs` file.
@@ -94,13 +110,19 @@ The configuration SHALL enforce the recommended rules of ESLint and of its React
 
 ### ADDED Requirement: React Hooks
 
-The configuration SHALL report Hooks that are called in a way React does not allow.
+The configuration SHALL report Hooks that are called in a way React does not allow, and Hook dependency lists that leave out a value the Hook uses. It SHALL NOT enable React Compiler rules.
 
 #### Scenario: A Hook inside a condition
 
 - **Given** a component that calls `useState` inside an `if` statement
 - **When** ESLint runs
 - **Then** it reports `react-hooks/rules-of-hooks`
+
+#### Scenario: A missing dependency
+
+- **Given** a component whose `useEffect` reads a prop that is not in its dependency list
+- **When** ESLint runs
+- **Then** it reports `react-hooks/exhaustive-deps`
 
 ### ADDED Requirement: React Refresh
 

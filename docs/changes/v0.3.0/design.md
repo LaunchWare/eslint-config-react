@@ -8,6 +8,8 @@
 - **No dependency on `eslint-config-node`:** that package bans default exports, does not put `react` first in import order, and depends on `@eslint/js` 10. This package would have to undo those rules and wait for its next release.
 - **Options:** `getConfiguration({ tsconfigRootDir, project })`. `tsconfigRootDirectory` is renamed to match `eslint-config-node` and typescript-eslint. `allowDefaultProject` is removed.
 - **No project service:** only rules that need type information use it, and [there are none](../../decisions/20250522-type-checking-left-to-typescript.md). The two remaining options only tell the import resolver where to find path aliases. This departs from issue 1, which asks for the same options as `eslint-config-node`.
+- **React Hooks:** only `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps`, for now. The plugin's recommended preset also includes React Compiler rules, which this change leaves out.
+- **Unused variables:** typescript-eslint's `no-unused-vars` replaces ESLint's own in `.ts` and `.tsx` files, because ESLint's can misreport TypeScript code. It needs no type information.
 - **Import plugin:** `eslint-plugin-import-x` with the TypeScript resolver. Rule names change from `import/` to `import-x/`, so consumers must update their own overrides and disable comments.
 - **Test seam:** run ESLint on fixture files with the array `getConfiguration` returns, and check what it reports.
 
@@ -17,15 +19,13 @@ The array `getConfiguration` returns, in order:
 
 1. `@eslint/js` recommended.
 2. `eslint-plugin-import-x`, with its TypeScript settings and resolver.
-3. `eslint-plugin-react` recommended and `jsx-runtime`, `eslint-plugin-jsx-a11y` recommended, `eslint-plugin-react-hooks` recommended, and `eslint-plugin-react-refresh`.
+3. `eslint-plugin-react` recommended and `jsx-runtime`, `eslint-plugin-jsx-a11y` recommended, the two `eslint-plugin-react-hooks` rules, and `eslint-plugin-react-refresh`.
 4. The LaunchWare entry, with the typescript-eslint parser and the house rules, for `**/*.{ts,tsx}`.
 
 `@eslint/eslintrc`, `eslint-config-airbnb` and `eslint-plugin-import` are no longer used.
 
 ## Open Questions
 
-- **React Hooks preset:** the recommended config in version 7 also includes React Compiler rules. Use all of it, or only the two long-standing Hooks rules?
-- **Unused variables:** ESLint's own `no-unused-vars` can misreport TypeScript code. Should the configuration use typescript-eslint's version, as `eslint-config-node` does? It needs no type information.
 - **Plugins:** should they stay peer dependencies, or become regular dependencies so that consumers install fewer packages?
 
 ## Stories
@@ -59,8 +59,9 @@ Adds the TypeScript parser and import resolver, and settles the function's optio
 - [ ] An import through a `tsconfig.json` path alias resolves
 - [ ] An import that does not exist is reported
 - [ ] A file that no `tsconfig.json` includes is linted without an error
+- [ ] An unused variable is reported once, and a type used only in a signature is not reported
 
-**Spec changes applied:** Configuration function (MODIFIED), TypeScript syntax (ADDED), Import resolution (ADDED).
+**Spec changes applied:** Configuration function (MODIFIED), TypeScript syntax (ADDED), Import resolution (ADDED), Unused variables (ADDED).
 
 **Tracker item:** [Issue 1](https://github.com/LaunchWare/eslint-config-react/issues/1)
 
@@ -75,6 +76,8 @@ Adds the TypeScript parser and import resolver, and settles the function's optio
 #### Acceptance Criteria
 
 - [ ] A Hook called inside a condition is reported
+- [ ] A missing effect dependency is reported
+- [ ] No React Compiler rule is enabled
 - [ ] An image without alternative text is still reported
 - [ ] The house rules behave as they did before
 - [ ] No formatting rule, such as quote style or indentation, is reported

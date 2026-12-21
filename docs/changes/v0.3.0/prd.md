@@ -33,6 +33,7 @@ The goal is a 0.3.0 release that installs cleanly, reads TypeScript, and keeps L
 - **Type-checked rules.** Type checking is [left to TypeScript](../../decisions/20250522-type-checking-left-to-typescript.md), in this version and later ones.
 - **A dependency on `@launchware/eslint-config-node`.** This package uses the same plugins directly.
 - **ESLint 10 support.** `eslint-plugin-react` and `eslint-plugin-jsx-a11y` do not accept it yet.
+- **React Compiler rules.** Only the two long-standing Hooks rules are enabled for now.
 - **New house rules.** The [current choices](../../decisions/20250517-house-rules-over-airbnb.md) stay.
 
 ## Who It Serves and Why
