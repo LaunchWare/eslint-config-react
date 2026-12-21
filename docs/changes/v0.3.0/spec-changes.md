@@ -124,6 +124,32 @@ The house rules SHALL apply to every `.ts` and `.tsx` file in the project. The b
 - **When** ESLint runs
 - **Then** the file is checked against the base ruleset only
 
+### MODIFIED Requirement: Relaxed rules
+
+In files the house rules apply to, the configuration SHALL allow:
+
+- variable shadowing, use before definition, and names that start or end with an underscore
+- statements with or without semicolons
+- components without `prop-types`, JSX without importing React, and spreading props
+- file extensions in imports, files with a single named export, and import cycles
+- a default import named like one of the module's named exports, and a named export read through the default import
+
+#### Scenario: Spreading props
+
+- **Given** a component under `src/` that renders `<div {...props} />` without importing React
+- **When** ESLint runs
+- **Then** it reports neither the spread nor the missing import
+
+### MODIFIED Requirement: Import order
+
+In files the house rules apply to, imports SHALL be grouped in this order: built-in, external, internal, parent, sibling, index. Groups SHALL be separated by a blank line and sorted alphabetically, ignoring case, with `react` before other external packages and separated from them by a blank line.
+
+#### Scenario: React after another package
+
+- **Given** a file under `src/` that imports `zod` and then `react`
+- **When** ESLint runs
+- **Then** it reports that `react` should come first
+
 ### MODIFIED Requirement: JSX file names
 
 In files the house rules apply to, JSX SHALL be reported unless the file extension is `.jsx` or `.tsx`.

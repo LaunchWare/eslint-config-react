@@ -33,7 +33,6 @@ How this differs from the [architecture overview](../../architecture/overview.md
 - **Configuration:** `@eslint/eslintrc`, `eslint-config-airbnb` and `eslint-plugin-import` are gone. TypeScript files are parsed by typescript-eslint, not Espree, and are matched everywhere, not only under `src/`.
 - **Build:** Node treats the CommonJS output as CommonJS, so `require` works.
 - **Contracts:** the function's options change, and the peer dependencies shrink to two.
-- **Tests and workflows:** both are new. A pull request runs the tests, and a release cannot publish if they fail.
 
 ## Stories
 
@@ -50,6 +49,8 @@ Each story blocks the next, because nearly all of them edit the configuration or
 - [x] Tests cover import order, the relaxed rules, accessibility and JSX file names, as they behave today
 - [x] The tests check the built package, loaded by its own name
 - [x] The tests run on every pull request, and a failing test stops a release
+
+**Spec changes applied:** Relaxed rules (MODIFIED), Import order (MODIFIED). Both describe what the rules already do.
 
 **Tracker item:** [Issue 3](https://github.com/LaunchWare/eslint-config-react/issues/3)
 

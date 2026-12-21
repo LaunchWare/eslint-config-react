@@ -56,6 +56,7 @@ In files the house rules apply to, the configuration SHALL allow:
 - statements with or without semicolons
 - components without `prop-types`, JSX without importing React, and spreading props
 - file extensions in imports, files with a single named export, and import cycles
+- a default import named like one of the module's named exports, and a named export read through the default import
 
 #### Scenario: Spreading props
 
