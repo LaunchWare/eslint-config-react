@@ -1,6 +1,9 @@
-import { describe, expect, test } from "vitest"
+import path from "node:path"
 
-import { packagesEslint, reportedRules, reportsRule } from "./reportsRule.js"
+import { describe, expect, test } from "vitest"
+import { getConfiguration } from "@launchware/eslint-config-react"
+
+import { fixturesDirectory, packagesEslint, reportedRules, reportsRule } from "./reportsRule.js"
 
 const rule = "import-x/no-unresolved"
 
@@ -33,4 +36,16 @@ describe("import resolution", () => {
   test("reads TypeScript syntax in a module that a JavaScript file imports", async () => {
     expect(await reportedRules("../packages/web/src/main.js", packagesEslint)).toEqual([])
   })
+
+  test.each([
+    { project: "tsconfg.json" },
+    { project: ["tsconfig.json", "tsconfg.json"] },
+  ])(
+    "stops when project names a file that does not exist: $project",
+    ({ project }) => {
+      expect(() => getConfiguration({ tsconfigRootDir: fixturesDirectory, project })).toThrow(
+        path.join(fixturesDirectory, "tsconfg.json"),
+      )
+    },
+  )
 })

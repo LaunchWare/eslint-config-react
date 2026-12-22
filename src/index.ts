@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs"
 import path from "node:path"
 
 import eslint from "@eslint/js"
@@ -12,6 +13,19 @@ import globals from "globals"
 
 const typeScriptExtensions = [".ts", ".tsx", ".mts", ".cts"]
 
+const globCharacters = /[*?[\]{}()!]/
+
+// The resolver does not report a missing file. It uses the tsconfig.json in the working directory
+// instead, so a mistyped path would work from one directory and not from another.
+const checkProjectExists = (tsconfigRootDir: string, file: string) => {
+  const resolved = path.resolve(tsconfigRootDir, file)
+  if (!globCharacters.test(file) && !existsSync(resolved)) {
+    throw new Error(
+      `@launchware/eslint-config-react: TypeScript config file not found: ${resolved}. Check \`tsconfigRootDir\` and \`project\`.`,
+    )
+  }
+}
+
 export const getConfiguration = ({
   tsconfigRootDir,
   project = "tsconfig.json",
@@ -21,8 +35,11 @@ export const getConfiguration = ({
   /** Paths or globs of the TypeScript config files, relative to `tsconfigRootDir`. */
   project?: string | string[]
 }) => {
+  const projects = [project].flat()
+  projects.forEach((file) => checkProjectExists(tsconfigRootDir, file))
+
   const resolverOptions = normalizeOptions({
-    project: [project].flat().map((file) => path.resolve(tsconfigRootDir, file)),
+    project: projects.map((file) => path.resolve(tsconfigRootDir, file)),
     noWarnOnMultipleProjects: true,
   })
 

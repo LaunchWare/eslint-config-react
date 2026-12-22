@@ -6,13 +6,19 @@ The exact edits this change makes to the capability specs. Each entry carries th
 
 ### MODIFIED Requirement: Configuration function
 
-The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDir` (required), the directory that holds the project's `tsconfig.json`, and `project`, the path or paths of the TypeScript config files used to resolve imports.
+The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDir` (required), the directory that holds the project's `tsconfig.json`, and `project`, the path or paths of the TypeScript config files used to resolve imports. It SHALL throw an error that names the file when a path without glob characters does not exist.
 
 #### Scenario: Adding the configuration to a project
 
 - **Given** an ESLint config file that loads `getConfiguration`
 - **When** it calls the function with its root directory and spreads `configs.recommended` into its exported array
 - **Then** ESLint applies the shared rules to the project
+
+#### Scenario: A mistyped project path
+
+- **Given** an ESLint config file that sets `project` to a file that does not exist
+- **When** ESLint loads it
+- **Then** it stops with an error that names the missing file
 
 ### ADDED Requirement: Module systems
 
