@@ -6,7 +6,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 ## Context
 
-- **Consuming projects** import the package in their ESLint config file. ESLint 9 runs the result.
+- **Consuming projects** load the package in their ESLint config file. ESLint 9 runs the result.
 - **npm** hosts the package as `@launchware/eslint-config-react`.
 - **GitHub Actions** tests, builds and publishes it.
 
@@ -29,7 +29,7 @@ JavaScript files are parsed by ESLint's default parser, Espree.
 
 ### Build (`rollup.config.mjs`)
 
-`pnpm build` compiles the module twice, with source maps: an ES module in `dist/esm/index.js` and a CommonJS file in `dist/cjs/index.js`. Dependencies stay as imports and are not bundled. Type declarations are not produced.
+`pnpm build` compiles the module twice, with source maps: an ES module in `dist/esm/index.js` and a CommonJS file in `dist/cjs/index.cjs`. The `.cjs` extension matters: the package sets `"type": "module"`, so Node would read a `.js` file as an ES module. Dependencies stay as imports and are not bundled. Type declarations are not produced.
 
 ### Release (`.github/workflows/release.yml`)
 
@@ -42,7 +42,7 @@ Started by hand. It installs dependencies, builds, runs the tests, publishes to 
 ## Contracts
 
 - **Function:** `getConfiguration({ tsconfigRootDir, project })` returns `{ meta: { name, version }, configs: { recommended } }`. Behavior is in the [capability spec](../product/capabilities/react-lint-configuration.md).
-- **Entry points:** the `exports` field in `package.json` maps `import` to the ES module and `require` to the CommonJS file. Only `import` works. Node treats the CommonJS file as an ES module because the package sets `"type": "module"`, so `require` throws.
+- **Entry points:** the `exports` field in `package.json` maps `import` to the ES module and `require` to the CommonJS file. Both give the same `getConfiguration`.
 - **Peer dependencies:** consumers provide ESLint, TypeScript, and the other packages listed under `peerDependencies` in `package.json`. The plugins, `typescript-eslint` and the import resolver are regular dependencies.
 
 ## Invariants

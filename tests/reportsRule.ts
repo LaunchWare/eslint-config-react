@@ -21,6 +21,9 @@ export const packagesEslint = eslintWith("packages.eslint.config.js")
 /** Lints a project that ignores its generated files. */
 export const ignoresEslint = eslintWith("ignores.eslint.config.js")
 
+/** Lints with a CommonJS config file, which loads the package with `require`. */
+export const commonjsEslint = eslintWith("commonjs.eslint.config.cjs")
+
 /** Whether ESLint picks up one fixture when it lints the whole fixture project. */
 export const isLinted = async (fixture: string, eslint = rootEslint) => {
   const file = path.join(sourceDirectory, fixture)

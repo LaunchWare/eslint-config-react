@@ -11,7 +11,7 @@ export default [
     ],
     output: [
       { sourcemap: true, format: "es", file: "./dist/esm/index.js" },
-      { sourcemap: true, format: "cjs", file: "./dist/cjs/index.js" },
+      { sourcemap: true, format: "cjs", file: "./dist/cjs/index.cjs" },
     ],
   },
 ]

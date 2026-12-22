@@ -231,3 +231,13 @@ The configuration SHALL NOT ignore any files itself. Files a project ignores in 
 - **Given** a project whose ESLint config file has an entry with only `ignores: ["**/*.gen.ts"]`
 - **When** ESLint runs
 - **Then** `src/routeTree.gen.ts` is not linted
+
+### Requirement: Module systems
+
+The package SHALL load with both `import` and `require`, and give the same `getConfiguration` function either way.
+
+#### Scenario: A CommonJS config file
+
+- **Given** an ESLint config file named `eslint.config.cjs`
+- **When** it calls `require("@launchware/eslint-config-react")`
+- **Then** it gets `getConfiguration`
