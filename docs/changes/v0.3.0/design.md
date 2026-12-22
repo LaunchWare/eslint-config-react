@@ -96,10 +96,10 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 - [x] An explicit `any` is reported in a TypeScript file, and `require` is not reported in a `.cjs` file
 - [x] An unused variable is reported once, and a type used only in a signature is not reported
 - [x] An import through a `tsconfig.json` path alias resolves, and an import that does not exist is reported
-- [ ] A file that no `tsconfig.json` includes is linted without an error
+- [x] A file that no `tsconfig.json` includes is linted without an error
 - [x] JSX in a `.ts` file is reported as a parsing error
-- [ ] A component in `packages/web/src/` is linted from a config file at the repository root
-- [ ] A file the project ignores is not linted, and the README shows how to ignore generated files
+- [x] A component in `packages/web/src/` is linted from a config file at the repository root
+- [x] A file the project ignores is not linted, and the README shows how to ignore generated files
 
 **Spec changes applied:** Configuration function (MODIFIED), Linted files (MODIFIED), JSX file names (MODIFIED), TypeScript syntax (ADDED), TypeScript rules (ADDED), Valid TypeScript (ADDED), Unused variables (ADDED), Import resolution (ADDED), Ignored files (ADDED).
 

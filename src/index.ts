@@ -89,7 +89,7 @@ export const getConfiguration = ({
     // imports that TypeScript accepts, such as `import React from "react"`.
     {
       name: "@launchware/eslint-config-react/typescript",
-      files: ["src/**/*.ts", "src/**/*.tsx"],
+      files: ["**/*.{ts,tsx}"],
       extends: [tsEslint.configs.recommended],
       languageOptions: { parserOptions: { tsconfigRootDir } },
       rules: {
@@ -100,7 +100,7 @@ export const getConfiguration = ({
 
     {
       name: "@launchware/eslint-config-react/react",
-      files: ["src/**/*.ts", "src/**/*.tsx"],
+      files: ["**/*.{ts,tsx}"],
       languageOptions: {
         globals: globals.browser,
       },

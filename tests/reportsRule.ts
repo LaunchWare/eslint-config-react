@@ -18,6 +18,16 @@ const rootEslint = eslintWith("eslint.config.js")
 /** Lints with every package's `tsconfig.json` listed in `project`, not only the root one. */
 export const packagesEslint = eslintWith("packages.eslint.config.js")
 
+/** Lints a project that ignores its generated files. */
+export const ignoresEslint = eslintWith("ignores.eslint.config.js")
+
+/** Whether ESLint picks up one fixture when it lints the whole fixture project. */
+export const isLinted = async (fixture: string, eslint = rootEslint) => {
+  const file = path.join(sourceDirectory, fixture)
+  const results = await eslint.lintFiles(["."])
+  return results.some(({ filePath }) => filePath === file)
+}
+
 /** The names of the rules the configuration sets for one fixture, including those set to "off". */
 export const configuredRules = async (fixture: string, eslint = rootEslint) => {
   const config = await eslint.calculateConfigForFile(path.join(sourceDirectory, fixture))

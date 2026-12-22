@@ -23,7 +23,7 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 5. The two long-standing `eslint-plugin-react-hooks` rules, as errors.
 6. The `eslint-plugin-react-refresh` rule, as an error.
 7. One entry named `@launchware/eslint-config-react/typescript`, for the same files as the next. It holds typescript-eslint's recommended rules and parser, and turns off the import rules that TypeScript makes redundant.
-8. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules and browser globals.
+8. One entry named `@launchware/eslint-config-react/react`, limited to `**/*.{ts,tsx}`. It holds the house rules and browser globals.
 
 JavaScript files are parsed by ESLint's default parser, Espree.
 

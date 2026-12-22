@@ -37,6 +37,15 @@ const launchware = getConfiguration({
 })
 ```
 
+Every `.ts` and `.tsx` file in the project is linted, generated ones included. To leave some out, add an entry that has only `ignores`:
+
+```javascript
+export default [
+  ...launchware.configs.recommended,
+  { ignores: ["dist/", "**/*.gen.ts"] },
+]
+```
+
 The package must be loaded with `import`. Loading it with `require` does not work in 0.2.0.
 
 ## Documentation
