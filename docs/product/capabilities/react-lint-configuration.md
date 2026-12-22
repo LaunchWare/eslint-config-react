@@ -241,3 +241,13 @@ The package SHALL load with both `import` and `require`, and give the same `getC
 - **Given** an ESLint config file named `eslint.config.cjs`
 - **When** it calls `require("@launchware/eslint-config-react")`
 - **Then** it gets `getConfiguration`
+
+### Requirement: Installation
+
+The package SHALL install without dependency conflicts in a project that uses ESLint 9.7 or later in the 9.x line and TypeScript from 5.6 up to, but not including, 6.1. Those two SHALL be the only packages a project has to provide. It SHALL support Node 22.12 and later.
+
+#### Scenario: A new project
+
+- **Given** an empty project with ESLint 9 and TypeScript 6.0
+- **When** a developer installs the package with npm or pnpm
+- **Then** the install succeeds with no overrides, and ESLint runs without any plugin being installed separately

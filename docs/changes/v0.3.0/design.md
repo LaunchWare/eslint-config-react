@@ -133,12 +133,12 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 
 #### Acceptance Criteria
 
-- [ ] The packed package installs and lints with npm and pnpm, with no overrides, on ESLint 9.7 with TypeScript 5.6
-- [ ] It does the same on the latest ESLint 9 with TypeScript 6.0
-- [ ] `eslint` and `typescript` are the only packages a project has to provide
+- [x] The packed package installs and lints with npm and pnpm, with no overrides, on ESLint 9.7 with TypeScript 5.6
+- [x] It does the same on the latest ESLint 9 with TypeScript 6.0
+- [x] `eslint` and `typescript` are the only packages a project has to provide
 - [x] The package does not list itself as a dependency
-- [ ] The package declares the Node versions it supports: `>=22.12.0`
-- [ ] The README shows which versions of ESLint and TypeScript to install
+- [x] The package declares the Node versions it supports: `>=22.12.0`
+- [x] The README shows which versions of ESLint and TypeScript to install
 - [ ] The README explains the "Cannot redefine plugin" error and how to fix it
 
 **Spec changes applied:** Installation (ADDED).

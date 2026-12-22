@@ -7,8 +7,18 @@ This is the default ESLint configuration for LaunchWare's React projects. It use
 ## Installation
 
 ```bash
-pnpm add -D @launchware/eslint-config-react
+pnpm add -D @launchware/eslint-config-react eslint@9 typescript@6.0
 ```
+
+Name the versions. Without them, you get ESLint 10 and TypeScript 7, which this package does not support yet.
+
+| Tool       | Supported versions |
+| :--------- | :----------------- |
+| ESLint     | 9.7 or later 9.x   |
+| TypeScript | 5.6 to 6.0         |
+| Node       | 22.12 or later     |
+
+The plugins come with the package, so you do not install them yourself.
 
 ## Usage
 

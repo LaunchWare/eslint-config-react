@@ -33,17 +33,19 @@ JavaScript files are parsed by ESLint's default parser, Espree.
 
 ### Release (`.github/workflows/release.yml`)
 
-Started by hand. It installs dependencies, builds, runs the tests, publishes to npm, and creates a GitHub release named after the version in `package.json`.
+Started by hand. It installs dependencies, builds, runs the tests and the install check, publishes to npm, and creates a GitHub release named after the version in `package.json`.
 
 ### Tests (`tests/`)
 
 `pnpm test` builds the package and then runs Vitest. `tests/fixtures/` is a small project with its own ESLint config file, which loads the package by name, so the tests check the built package and not the source. Node resolves that name through the `exports` field, with no link or dependency on itself. Each test runs ESLint on fixture files and checks which rules it reports. A test fails if the configuration has no setting for the rule it names. The tests run on every pull request (`.github/workflows/test.yml`) and before a release is published.
 
+`pnpm test:install` is the install check. It packs the package and installs the result in four temporary projects: with npm and with pnpm, each at both ends of the supported ESLint and TypeScript versions. An unmet or missing peer dependency fails it. It then lints each project. It needs the npm registry, so `pnpm test` leaves it out. On pull requests it runs on the oldest supported Node version.
+
 ## Contracts
 
 - **Function:** `getConfiguration({ tsconfigRootDir, project })` returns `{ meta: { name, version }, configs: { recommended } }`. Behavior is in the [capability spec](../product/capabilities/react-lint-configuration.md).
 - **Entry points:** the `exports` field in `package.json` maps `import` to the ES module and `require` to the CommonJS file. Both give the same `getConfiguration`.
-- **Peer dependencies:** consumers provide ESLint and TypeScript, and nothing else. The plugins, `typescript-eslint` and the import resolver are regular dependencies.
+- **Peer dependencies:** consumers provide ESLint and TypeScript, and nothing else. `package.json` holds the supported ranges, and the Node versions in `engines`. The plugins, `typescript-eslint` and the import resolver are regular dependencies.
 
 ## Invariants
 
