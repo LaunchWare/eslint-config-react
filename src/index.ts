@@ -39,6 +39,10 @@ export const getConfiguration = ({
 
     // The parser and resolver are passed as objects. By name, the import plugin would look them up
     // from the project, where pnpm does not put this package's dependencies.
+    //
+    // TypeScript reports a missing named or default import itself, and the default rule rejects
+    // imports that TypeScript accepts, such as `import React from "react"`. Both rules are off in
+    // JavaScript files too, so that an import is treated the same in either language.
     {
       name: "@launchware/eslint-config-react/import-resolution",
       settings: {
@@ -54,6 +58,10 @@ export const getConfiguration = ({
             resolve: (source: string, file: string) => resolve(source, file, resolverOptions),
           },
         ],
+      },
+      rules: {
+        "import-x/named": "off",
+        "import-x/default": "off",
       },
     },
 
@@ -84,18 +92,11 @@ export const getConfiguration = ({
 
     // typescript-eslint's own entries also match other files. `files` here replaces their patterns.
     // Without tsconfigRootDir, its parser can stop when one process lints several packages.
-    //
-    // TypeScript reports a missing named or default import itself, and the default rule rejects
-    // imports that TypeScript accepts, such as `import React from "react"`.
     {
       name: "@launchware/eslint-config-react/typescript",
       files: ["**/*.{ts,tsx}"],
       extends: [tsEslint.configs.recommended],
       languageOptions: { parserOptions: { tsconfigRootDir } },
-      rules: {
-        "import-x/named": "off",
-        "import-x/default": "off",
-      },
     },
 
     {

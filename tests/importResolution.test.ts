@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 
-import { packagesEslint, reportsRule } from "./reportsRule.js"
+import { packagesEslint, reportedRules, reportsRule } from "./reportsRule.js"
 
 const rule = "import-x/no-unresolved"
 
@@ -23,10 +23,14 @@ describe("import resolution", () => {
     expect(await reportsRule(fixture, rule, packagesEslint)).toBe(false)
   })
 
-  // TypeScript accepts this import, and the import plugin only does when it finds esModuleInterop.
-  test("accepts a default import from a module that uses export =", async () => {
-    expect(
-      await reportsRule("importResolution/defaultFromExportEquals.tsx", "import-x/default"),
-    ).toBe(false)
+  test.each(["missingNamedExport.ts", "missingNamedExport.js"])(
+    "leaves a missing named export to TypeScript in %s",
+    async (fixture) => {
+      expect(await reportsRule(`importResolution/${fixture}`, "import-x/named")).toBe(false)
+    },
+  )
+
+  test("reads TypeScript syntax in a module that a JavaScript file imports", async () => {
+    expect(await reportedRules("../packages/web/src/main.js", packagesEslint)).toEqual([])
   })
 })

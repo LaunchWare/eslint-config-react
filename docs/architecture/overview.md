@@ -18,11 +18,11 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 1. ESLint's recommended rules, from `@eslint/js`.
 2. Node's globals, for `.js`, `.mjs` and `.cjs` files.
-3. The recommended config of `eslint-plugin-import-x`, and settings that give it a TypeScript parser and resolver. The resolver finds path aliases in the TypeScript config files named by `project`.
+3. The recommended config of `eslint-plugin-import-x`, and settings that give it a TypeScript parser and resolver. The resolver finds path aliases in the TypeScript config files named by `project`. The same entry turns off the import rules that TypeScript makes redundant, in JavaScript files too.
 4. The recommended and `jsx-runtime` configs of `eslint-plugin-react`, with the React version detected from the project, and the recommended config of `eslint-plugin-jsx-a11y`.
 5. The two long-standing `eslint-plugin-react-hooks` rules, as errors.
 6. The `eslint-plugin-react-refresh` rule, as an error.
-7. One entry named `@launchware/eslint-config-react/typescript`, for the same files as the next. It holds typescript-eslint's recommended rules and parser, and turns off the import rules that TypeScript makes redundant.
+7. One entry named `@launchware/eslint-config-react/typescript`, for the same files as the next. It holds typescript-eslint's recommended rules and parser.
 8. One entry named `@launchware/eslint-config-react/react`, limited to `**/*.{ts,tsx}`. It holds the house rules and browser globals.
 
 JavaScript files are parsed by ESLint's default parser, Espree.

@@ -53,8 +53,8 @@ export const parsingError = async (fixture: string) => {
 }
 
 /** The names of every rule reported for one fixture. */
-export const reportedRules = async (fixture: string) =>
-  (await lintFixture(fixture)).map(({ ruleId }) => ruleId)
+export const reportedRules = async (fixture: string, eslint = rootEslint) =>
+  (await lintFixture(fixture, eslint)).map(({ ruleId }) => ruleId)
 
 const messagesForRule = async (fixture: string, rule: string, eslint = rootEslint) => {
   // A rule that is not in the configuration is never reported. Without this check, a test that
