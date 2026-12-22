@@ -119,3 +119,13 @@ The configuration SHALL report, as errors, Hooks that are called in a way React 
 - **Given** a component whose `useEffect` reads a prop that is not in its dependency list
 - **When** ESLint runs
 - **Then** it reports `react-hooks/exhaustive-deps` as an error, and the lint run fails
+
+### Requirement: React Refresh
+
+The configuration SHALL report, as an error, files whose exports stop React Refresh from updating a component in place.
+
+#### Scenario: A component exported with a helper function
+
+- **Given** a `.tsx` file that exports both a component and a helper function
+- **When** ESLint runs
+- **Then** it reports `react-refresh/only-export-components`

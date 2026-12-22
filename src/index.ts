@@ -3,6 +3,7 @@ import tsEslint from "typescript-eslint"
 import { FlatCompat } from "@eslint/eslintrc"
 import reactPlugin from "eslint-plugin-react"
 import reactHooksPlugin from "eslint-plugin-react-hooks"
+import { reactRefresh } from "eslint-plugin-react-refresh"
 import a11yPlugin from "eslint-plugin-jsx-a11y"
 import globals from "globals"
 
@@ -40,6 +41,12 @@ export const getConfiguration = ({
         "react-hooks/rules-of-hooks": "error",
         "react-hooks/exhaustive-deps": "error",
       },
+    },
+
+    {
+      name: "@launchware/eslint-config-react/react-refresh",
+      plugins: { "react-refresh": reactRefresh.plugin },
+      rules: { "react-refresh/only-export-components": "error" },
     },
 
     {
