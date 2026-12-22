@@ -24,6 +24,23 @@ export const ignoresEslint = eslintWith("ignores.eslint.config.js")
 /** Lints with a CommonJS config file, which loads the package with `require`. */
 export const commonjsEslint = eslintWith("commonjs.eslint.config.cjs")
 
+/** Lints a project that turns a plugin's rule off without registering the plugin. */
+export const ruleOnlyEslint = eslintWith("ruleOnly.eslint.config.js")
+
+/** Lints a project that registers its own copy of a plugin this package registers. */
+export const secondPluginCopyEslint = eslintWith("secondPluginCopy.eslint.config.js")
+
+/** Lints a project that registers the default export of `eslint-plugin-jsx-a11y`. */
+export const jsxA11yDefaultExportEslint = eslintWith("jsxA11yDefaultExport.eslint.config.js")
+
+/** Lints a project that registers the default export of `eslint-plugin-react-refresh`. */
+export const reactRefreshDefaultExportEslint = eslintWith(
+  "reactRefreshDefaultExport.eslint.config.js",
+)
+
+/** Lints a project that registers the same plugin objects as this package. */
+export const samePluginObjectsEslint = eslintWith("samePluginObjects.eslint.config.js")
+
 /** Whether ESLint picks up one fixture when it lints the whole fixture project. */
 export const isLinted = async (fixture: string, eslint = rootEslint) => {
   const file = path.join(sourceDirectory, fixture)

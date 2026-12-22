@@ -1,7 +1,4 @@
-import copy from "rollup-plugin-copy"
 import typescript from "@rollup/plugin-typescript"
-
-import { writeFile, mkdir } from "fs/promises"
 
 export default [
   {

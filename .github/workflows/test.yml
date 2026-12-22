@@ -20,3 +20,20 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build and test
         run: pnpm test
+  install:
+    name: Install
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          # The oldest version in package.json's engines field
+          node-version: "22.12.0"
+      - name: Install pnpm
+        run: npm install -g pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install the packed package
+        run: pnpm test:install

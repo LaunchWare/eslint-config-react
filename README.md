@@ -7,8 +7,18 @@ This is the default ESLint configuration for LaunchWare's React projects. It use
 ## Installation
 
 ```bash
-pnpm add -D @launchware/eslint-config-react
+pnpm add -D @launchware/eslint-config-react eslint@9 typescript@6.0
 ```
+
+Name the versions. Without them, you get ESLint 10 and TypeScript 7, which this package does not support yet.
+
+| Tool       | Supported versions |
+| :--------- | :----------------- |
+| ESLint     | 9.7 or later 9.x   |
+| TypeScript | 5.6 to 6.0         |
+| Node       | 22.12 or later     |
+
+The plugins come with the package, so you do not install them yourself.
 
 ## Usage
 
@@ -54,6 +64,41 @@ const { getConfiguration } = require("@launchware/eslint-config-react")
 const launchware = getConfiguration({ tsconfigRootDir: __dirname })
 
 module.exports = [...launchware.configs.recommended]
+```
+
+## Troubleshooting
+
+### Cannot redefine plugin
+
+ESLint stops with an error such as `Cannot redefine plugin "react-hooks"` when your config file registers a plugin that this package already registers, and the two are different objects. Usually, they come from two installed copies of the plugin.
+
+If you register the plugin yourself, remove its import and its `plugins` entry. You can still change its rules:
+
+```javascript
+export default [
+  ...launchware.configs.recommended,
+  { rules: { "react-hooks/exhaustive-deps": "off" } },
+]
+```
+
+Limit `@typescript-eslint` rules to `files: ["**/*.{ts,tsx}"]`, the only files that plugin is registered for.
+
+If another shared config registers it, both have to use the same installed version. Run `pnpm why eslint-plugin-react-hooks` or `npm ls eslint-plugin-react-hooks` to see which versions are installed, then update the older one.
+
+`eslint-plugin-jsx-a11y` and `eslint-plugin-react-refresh` can cause the error even with one installed copy, because their default export is not the object their own configs register. If you maintain the other config, register that object instead:
+
+```javascript
+import a11yPlugin from "eslint-plugin-jsx-a11y"
+import { reactRefresh } from "eslint-plugin-react-refresh"
+
+export default [
+  {
+    plugins: {
+      "jsx-a11y": a11yPlugin.flatConfigs.recommended.plugins["jsx-a11y"],
+      "react-refresh": reactRefresh.plugin,
+    },
+  },
+]
 ```
 
 ## Documentation
