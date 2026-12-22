@@ -1,32 +1,38 @@
 name: Manual Release and Publish
 on:
   workflow_dispatch:
+permissions:
+  # Creates the GitHub release and its tag
+  contents: write
+  # Proves this workflow's identity to npm, in place of a stored token
+  id-token: write
 jobs:
   release:
     name: Manual Release and Publish
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          # npm's trusted publishing needs npm 11.5.1 or later, which Node 24 includes
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
       - name: Install pnpm
         run: npm install -g pnpm
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Build and test
         run: pnpm test
       - name: Install the packed package
         run: pnpm test:install
       - name: Get version from package.json
-        id: get_version
-        run: echo "VERSION=$(node -p 'require("./package.json").version')" >> $GITHUB_ENV
-      - run: pnpm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: echo "VERSION=$(node -p 'require("./package.json").version')" >> "$GITHUB_ENV"
+      - name: Pack
+        run: pnpm pack --pack-destination "$RUNNER_TEMP/package"
+      - name: Publish to npm
+        run: npm publish "$RUNNER_TEMP"/package/*.tgz --access public
       - name: Create a Release
         uses: elgohr/Github-Release-Action@v5
         env:

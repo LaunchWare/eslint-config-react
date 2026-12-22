@@ -35,6 +35,8 @@ JavaScript files are parsed by ESLint's default parser, Espree.
 
 Started by hand. It installs dependencies, builds, runs the tests and the install check, publishes to npm, and creates a GitHub release named after the version in `package.json`.
 
+npm accepts the package through [trusted publishing](../decisions/20261222-npm-trusted-publishing.md): its settings for the package name this repository and `release.yml`, and no npm token is stored. The `repository` field in `package.json` has to match the repository.
+
 ### Tests (`tests/`)
 
 `pnpm test` builds the package and then runs Vitest. `tests/fixtures/` is a small project with its own ESLint config file, which loads the package by name, so the tests check the built package and not the source. Node resolves that name through the `exports` field, with no link or dependency on itself. Each test runs ESLint on fixture files and checks which rules it reports. A test fails if the configuration has no setting for the rule it names. The tests run on every pull request (`.github/workflows/test.yml`) and before a release is published.

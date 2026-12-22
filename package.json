@@ -4,7 +4,10 @@
   "version": "0.2.0",
   "description": "ESLint configuration for LaunchWare react projects",
   "main": "./dist/cjs/index.cjs",
-  "repository": "https://github.com/LaunchWare/eslint-config-react",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LaunchWare/eslint-config-react.git"
+  },
   "author": "Dan Pickett",
   "license": "MIT",
   "module": "./dist/esm/index.js",
