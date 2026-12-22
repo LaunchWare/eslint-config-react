@@ -13,10 +13,13 @@ The release workflow signed in to npm with a token stored as a repository secret
 
 The release workflow publishes through npm's trusted publishing. npm accepts a release because GitHub vouches for the workflow that sends it, and no npm token is stored. pnpm packs the package, and `npm publish` uploads that file.
 
+The workflow publishes from a job of its own, which does not install or run this package's dependencies. Only that job can ask GitHub for the identity that npm accepts.
+
 ## Alternatives Considered
 
 - **Store a new granular token:** ruled out because it would stop working within weeks, and because a stored token can leak or expire.
 - **Publish with `pnpm publish`:** ruled out because npm's documentation describes trusted publishing only for its own command line tool.
+- **Test and publish in one job:** ruled out because any package the tests run could then publish under this package's name.
 
 ## Consequences
 
