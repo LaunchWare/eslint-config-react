@@ -40,7 +40,7 @@ Started by hand, on `main`. On any other branch, both jobs are skipped. It has t
 
 Only the second job has permission to publish, and it installs no dependencies. The file is packed before the install check, which runs package versions that the lockfile does not pin.
 
-npm accepts the package through [trusted publishing](../decisions/20261222-npm-trusted-publishing.md): its settings for the package name this repository and `release.yml`, and no npm token is stored. The `repository` field in `package.json` has to match the repository.
+npm accepts the package through [trusted publishing](../decisions/20261222-npm-trusted-publishing.md): its settings for the package name this repository and `release.yml` and allow `npm publish`, and no npm token is stored. The `repository` field in `package.json` has to match the repository.
 
 ### Tests (`tests/`)
 
