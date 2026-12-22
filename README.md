@@ -42,7 +42,7 @@ Every `.ts` and `.tsx` file in the project is linted, generated ones included. T
 ```javascript
 export default [
   ...launchware.configs.recommended,
-  { ignores: ["dist/", "**/*.gen.ts"] },
+  { ignores: ["**/dist/", "**/*.gen.ts"] },
 ]
 ```
 
