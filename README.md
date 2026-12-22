@@ -2,8 +2,6 @@
 
 This is the default ESLint configuration for LaunchWare's React projects. It uses ESLint's flat config format.
 
-> **Version 0.2.0 cannot be installed from npm.** It was published with a dependency that npm and pnpm reject. [Issue 1](https://github.com/LaunchWare/eslint-config-react/issues/1) tracks the fix, planned for 0.3.0.
-
 ## Installation
 
 ```bash

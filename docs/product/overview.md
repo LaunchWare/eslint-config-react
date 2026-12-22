@@ -22,8 +22,6 @@ LaunchWare's React projects follow one set of lint rules, kept in one place. A p
 
 ## Known limitations
 
-Problems that the [v0.3.0 change](../changes/v0.3.0/prd.md) plans to fix are listed there, including that 0.2.0 cannot be installed from npm.
-
 - **`.jsx`, `.mts` and `.cts` files are skipped.** No file pattern in the configuration matches them. A project can add its own entry with `files: ["**/*.jsx"]`, which makes ESLint lint them with the base rules but not LaunchWare's own. An entry for `.mts` or `.cts` files also has to set a TypeScript parser.
 - **No type declarations are published.** A TypeScript config file that imports the package gets no types for `getConfiguration`.
 

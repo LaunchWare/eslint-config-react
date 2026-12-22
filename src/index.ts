@@ -170,7 +170,7 @@ export const getConfiguration = ({
   const config = {
     meta: {
       name: "@launchware/eslint-config-react",
-      version: "0.2.0",
+      version: "0.3.0",
     },
     configs: {
       recommended: flatConfig,
