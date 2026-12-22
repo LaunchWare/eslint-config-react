@@ -22,6 +22,12 @@ export const getConfiguration = ({
     eslint.configs.recommended,
     //...tsEslint.configs.strictTypeChecked,
 
+    {
+      name: "@launchware/eslint-config-react/node-globals",
+      files: ["**/*.{js,mjs,cjs}"],
+      languageOptions: { globals: globals.node },
+    },
+
     ...compat.extends("eslint-config-airbnb"),
 
     {
@@ -87,7 +93,7 @@ export const getConfiguration = ({
         "import/no-named-as-default": "off",
         "import/no-named-as-default-member": "off",
       },
-    }
+    },
   )
 
   const config = {

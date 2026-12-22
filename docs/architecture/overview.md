@@ -17,8 +17,9 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 `getConfiguration` builds the array in this order. Later entries win.
 
 1. ESLint's recommended rules, from `@eslint/js`.
-2. Airbnb's config, translated by `FlatCompat` from `@eslint/eslintrc`. This becomes 15 entries, which register the `import`, `react` and `jsx-a11y` plugins.
-3. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules, browser globals and parser options.
+2. Node's globals, for `.js`, `.mjs` and `.cjs` files.
+3. Airbnb's config, translated by `FlatCompat` from `@eslint/eslintrc`. This becomes 15 entries, which register the `import`, `react` and `jsx-a11y` plugins.
+4. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules, browser globals and parser options.
 
 No parser is set, so ESLint uses its default, Espree.
 

@@ -93,3 +93,13 @@ The configuration SHALL report common accessibility mistakes in JSX.
 - **Given** a component under `src/` that renders `<img>` with no `alt`
 - **When** ESLint runs
 - **Then** it reports `jsx-a11y/alt-text`
+
+### Requirement: Globals in JavaScript files
+
+The configuration SHALL treat Node's globals as defined in `.js`, `.mjs` and `.cjs` files.
+
+#### Scenario: A build script
+
+- **Given** a file `scripts/build.js` that reads `process.env` and calls `console.log`
+- **When** ESLint runs
+- **Then** it reports neither `process` nor `console` as undefined

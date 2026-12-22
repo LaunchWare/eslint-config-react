@@ -73,7 +73,7 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 - [ ] An image without alternative text is still reported
 - [ ] The house rules behave as they did before
 - [ ] No formatting rule, such as quote style or indentation, is reported
-- [ ] A build script can use `process` and `console`
+- [x] A build script can use `process` and `console`
 - [ ] The package no longer uses Airbnb's config
 
 **Spec changes applied:** Base ruleset (MODIFIED), React Hooks (ADDED), React Refresh (ADDED), Globals in JavaScript files (ADDED).
