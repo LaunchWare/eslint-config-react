@@ -16,8 +16,9 @@ const env = Object.fromEntries(
   Object.entries(process.env).filter(([name]) => !name.toLowerCase().startsWith("npm_")),
 )
 
-// Both commands fail when a peer dependency is not met. pnpm would otherwise install a missing one
-// itself, which would hide a package the README does not name.
+// Both commands fail when an installed version does not meet a peer dependency's range. Only pnpm
+// also fails when a peer dependency is missing: npm installs it without saying so. The pnpm installs
+// are therefore the ones that catch a package the README does not name.
 const installCommands = {
   npm: ["install", "--save-dev", "--strict-peer-deps", "--no-audit", "--no-fund"],
   pnpm: [
