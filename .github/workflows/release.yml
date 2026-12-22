@@ -29,14 +29,19 @@ jobs:
         run: pnpm test:install
       - name: Get version from package.json
         run: echo "VERSION=$(node -p 'require("./package.json").version')" >> "$GITHUB_ENV"
+      # Before publishing, because a version on npm cannot be published again
+      - name: Get release notes from CHANGELOG.md
+        run: |
+          awk -v heading="## [$VERSION]" 'index($0, heading) == 1 { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no notes for $VERSION"
+            exit 1
+          fi
       - name: Pack
         run: pnpm pack --pack-destination "$RUNNER_TEMP/package"
       - name: Publish to npm
         run: npm publish "$RUNNER_TEMP"/package/*.tgz --access public
       - name: Create a Release
-        uses: elgohr/Github-Release-Action@v5
+        run: gh release create "v$VERSION" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          title: v${{ env.VERSION }}
-          tag: v${{ env.VERSION }}

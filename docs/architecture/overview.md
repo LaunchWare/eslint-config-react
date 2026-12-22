@@ -33,7 +33,7 @@ JavaScript files are parsed by ESLint's default parser, Espree.
 
 ### Release (`.github/workflows/release.yml`)
 
-Started by hand. It installs dependencies, builds, runs the tests and the install check, publishes to npm, and creates a GitHub release named after the version in `package.json`.
+Started by hand. It installs dependencies, builds, runs the tests and the install check, publishes to npm, and creates a GitHub release named after the version in `package.json`. The release notes are that version's section of `CHANGELOG.md`. The workflow stops before publishing if there is none.
 
 npm accepts the package through [trusted publishing](../decisions/20261222-npm-trusted-publishing.md): its settings for the package name this repository and `release.yml`, and no npm token is stored. The `repository` field in `package.json` has to match the repository.
 

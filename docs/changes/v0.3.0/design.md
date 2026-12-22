@@ -154,7 +154,7 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 #### Acceptance Criteria
 
 - [ ] 0.3.0 is on npm and installs in an empty project
-- [ ] The release notes list every breaking change named in the PRD, and the supported Node versions
+- [x] The release notes list every breaking change named in the PRD, and the supported Node versions
 - [ ] The README no longer warns against 0.2.0
 
 **Tracker item:** [Issue 8](https://github.com/LaunchWare/eslint-config-react/issues/8)
