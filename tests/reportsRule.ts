@@ -12,27 +12,41 @@ const eslint = new ESLint({
   overrideConfigFile: path.join(fixturesDirectory, "eslint.config.js"),
 })
 
-/**
- * Lints one fixture and says whether `rule` is reported.
- * `fixture` is a path relative to the fixture project's `src/`.
- */
-export const reportsRule = async (fixture: string, rule: string) => {
-  const file = path.join(sourceDirectory, fixture)
+/** The names of the rules the configuration sets for one fixture, including those set to "off". */
+export const configuredRules = async (fixture: string) => {
+  const config = await eslint.calculateConfigForFile(path.join(sourceDirectory, fixture))
+  return Object.keys(config?.rules ?? {})
+}
 
-  // A rule that is not in the configuration is never reported. Without this check, a test that
-  // expects a rule not to be reported would still pass after the rule is renamed or removed.
-  const config = await eslint.calculateConfigForFile(file)
-  if (config?.rules?.[rule] === undefined) {
-    throw new Error(`${fixture}: the configuration has no setting for ${rule}`)
-  }
+const lintFixture = async (fixture: string) => {
+  const [result] = await eslint.lintFiles([path.join(sourceDirectory, fixture)])
 
-  const [result] = await eslint.lintFiles([file])
-
-  // An ignored or unparsable file reports no rules, so it would hide a missing report the same way.
+  // An ignored or unparsable file reports no rules, so it would hide a missing report.
   const unchecked = result.messages.filter(({ ruleId }) => ruleId === null)
   if (unchecked.length > 0) {
     throw new Error(`${fixture}: ${unchecked.map(({ message }) => message).join("\n")}`)
   }
 
-  return result.messages.some(({ ruleId }) => ruleId === rule)
+  return result.messages
 }
+
+const messagesForRule = async (fixture: string, rule: string) => {
+  // A rule that is not in the configuration is never reported. Without this check, a test that
+  // expects a rule not to be reported would still pass after the rule is renamed or removed.
+  if (!(await configuredRules(fixture)).includes(rule)) {
+    throw new Error(`${fixture}: the configuration has no setting for ${rule}`)
+  }
+
+  return (await lintFixture(fixture)).filter(({ ruleId }) => ruleId === rule)
+}
+
+/**
+ * Lints one fixture and says whether `rule` is reported.
+ * `fixture` is a path relative to the fixture project's `src/`.
+ */
+export const reportsRule = async (fixture: string, rule: string) =>
+  (await messagesForRule(fixture, rule)).length > 0
+
+/** Like `reportsRule`, but only counts reports that make a lint run fail. */
+export const reportsError = async (fixture: string, rule: string) =>
+  (await messagesForRule(fixture, rule)).some(({ severity }) => severity === 2)

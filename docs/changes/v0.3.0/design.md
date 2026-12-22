@@ -66,9 +66,9 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 
 #### Acceptance Criteria
 
-- [ ] A Hook called inside a condition is an error
-- [ ] A missing effect dependency is an error
-- [ ] No React Compiler rule is enabled
+- [x] A Hook called inside a condition is an error
+- [x] A missing effect dependency is an error
+- [x] No React Compiler rule is enabled
 - [ ] A file that exports a component and a helper function is an error
 - [ ] An image without alternative text is still reported
 - [ ] The house rules behave as they did before

@@ -2,6 +2,7 @@ import eslint from "@eslint/js"
 import tsEslint from "typescript-eslint"
 import { FlatCompat } from "@eslint/eslintrc"
 import reactPlugin from "eslint-plugin-react"
+import reactHooksPlugin from "eslint-plugin-react-hooks"
 import a11yPlugin from "eslint-plugin-jsx-a11y"
 import globals from "globals"
 
@@ -29,6 +30,17 @@ export const getConfiguration = ({
     },
 
     ...compat.extends("eslint-config-airbnb"),
+
+    // The plugin's recommended config also turns on React Compiler rules, so its two long-standing
+    // rules are set one by one.
+    {
+      name: "@launchware/eslint-config-react/react-hooks",
+      plugins: { "react-hooks": reactHooksPlugin },
+      rules: {
+        "react-hooks/rules-of-hooks": "error",
+        "react-hooks/exhaustive-deps": "error",
+      },
+    },
 
     {
       name: "@launchware/eslint-config-react/react",

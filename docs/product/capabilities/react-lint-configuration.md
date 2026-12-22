@@ -103,3 +103,19 @@ The configuration SHALL treat Node's globals as defined in `.js`, `.mjs` and `.c
 - **Given** a file `scripts/build.js` that reads `process.env` and calls `console.log`
 - **When** ESLint runs
 - **Then** it reports neither `process` nor `console` as undefined
+
+### Requirement: React Hooks
+
+The configuration SHALL report, as errors, Hooks that are called in a way React does not allow, and Hook dependency lists that leave out a value the Hook uses. It SHALL NOT enable React Compiler rules.
+
+#### Scenario: A Hook inside a condition
+
+- **Given** a component that calls `useState` inside an `if` statement
+- **When** ESLint runs
+- **Then** it reports `react-hooks/rules-of-hooks`
+
+#### Scenario: A missing dependency
+
+- **Given** a component whose `useEffect` reads a prop that is not in its dependency list
+- **When** ESLint runs
+- **Then** it reports `react-hooks/exhaustive-deps` as an error, and the lint run fails
