@@ -14,18 +14,18 @@ describe("relaxed rules", () => {
     ["components without prop-types", "PropTypes.tsx", "react/prop-types"],
     ["JSX without importing React", "ReactNotImported.tsx", "react/react-in-jsx-scope"],
     ["spreading props", "SpreadProps.tsx", "react/jsx-props-no-spreading"],
-    ["file extensions in imports", "importExtension.tsx", "import/extensions"],
-    ["a single named export", "singleNamedExport.tsx", "import/prefer-default-export"],
-    ["import cycles", "importCycle.tsx", "import/no-cycle"],
+    ["file extensions in imports", "importExtension.tsx", "import-x/extensions"],
+    ["a single named export", "singleNamedExport.tsx", "import-x/prefer-default-export"],
+    ["import cycles", "importCycle.tsx", "import-x/no-cycle"],
     [
       "a default import named like a named export",
       "defaultImportNamedAsExport.tsx",
-      "import/no-named-as-default",
+      "import-x/no-named-as-default",
     ],
     [
       "a named export read through the default import",
       "namedExportThroughDefault.tsx",
-      "import/no-named-as-default-member",
+      "import-x/no-named-as-default-member",
     ],
   ])("allows %s", async (_description, fixture, rule) => {
     expect(await reportsRule(`relaxedRules/${fixture}`, rule)).toBe(false)

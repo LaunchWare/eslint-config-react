@@ -40,13 +40,19 @@ The house rules SHALL apply to `.ts` and `.tsx` files under `src/`, relative to 
 
 ### Requirement: Base ruleset
 
-The configuration SHALL enforce ESLint's recommended rules and Airbnb's React ruleset, except where a house rule differs.
+The configuration SHALL enforce the recommended rules of ESLint and of its import, React and accessibility plugins, except where a house rule differs. It SHALL NOT enforce formatting.
 
-#### Scenario: An Airbnb rule is broken
+#### Scenario: A list without keys
 
-- **Given** a component under `src/` that reads `props.name` without destructuring
+- **Given** a component that renders a list of elements with no `key`
 - **When** ESLint runs
-- **Then** it reports `react/destructuring-assignment`
+- **Then** it reports `react/jsx-key`
+
+#### Scenario: Double quotes
+
+- **Given** a file that uses double quotes
+- **When** ESLint runs
+- **Then** it does not report the quote style
 
 ### Requirement: Relaxed rules
 

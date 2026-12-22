@@ -1,15 +1,11 @@
 import eslint from "@eslint/js"
 import tsEslint from "typescript-eslint"
-import { FlatCompat } from "@eslint/eslintrc"
+import importPlugin from "eslint-plugin-import-x"
 import reactPlugin from "eslint-plugin-react"
 import reactHooksPlugin from "eslint-plugin-react-hooks"
 import { reactRefresh } from "eslint-plugin-react-refresh"
 import a11yPlugin from "eslint-plugin-jsx-a11y"
 import globals from "globals"
-
-const compat = new FlatCompat({
-  baseDirectory: import.meta.dirname,
-})
 
 export const getConfiguration = ({
   tsconfigRootDirectory,
@@ -30,7 +26,14 @@ export const getConfiguration = ({
       languageOptions: { globals: globals.node },
     },
 
-    ...compat.extends("eslint-config-airbnb"),
+    importPlugin.flatConfigs.recommended,
+    reactPlugin.configs.flat.recommended,
+    reactPlugin.configs.flat["jsx-runtime"],
+    {
+      name: "@launchware/eslint-config-react/react-version",
+      settings: { react: { version: "detect" } },
+    },
+    a11yPlugin.flatConfigs.recommended,
 
     // The plugin's recommended config also turns on React Compiler rules, so its two long-standing
     // rules are set one by one.
@@ -63,10 +66,6 @@ export const getConfiguration = ({
           },
         },
       },
-      plugins: {
-        react: (reactPlugin as any).default ?? reactPlugin,
-        "jsx-a11y": a11yPlugin,
-      },
       rules: {
         // General best practices
         "no-shadow": "off",
@@ -87,8 +86,8 @@ export const getConfiguration = ({
         // (optional additions depending on your team’s commitment to accessibility)
 
         // Import rules
-        "import/extensions": ["off"],
-        "import/order": [
+        "import-x/extensions": ["off"],
+        "import-x/order": [
           "error",
           {
             groups: ["builtin", "external", "internal", "parent", "sibling", "index"],
@@ -107,10 +106,10 @@ export const getConfiguration = ({
             },
           },
         ],
-        "import/prefer-default-export": "off",
-        "import/no-cycle": "off",
-        "import/no-named-as-default": "off",
-        "import/no-named-as-default-member": "off",
+        "import-x/prefer-default-export": "off",
+        "import-x/no-cycle": "off",
+        "import-x/no-named-as-default": "off",
+        "import-x/no-named-as-default-member": "off",
       },
     },
   )

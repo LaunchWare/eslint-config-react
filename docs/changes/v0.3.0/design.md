@@ -24,7 +24,7 @@ The array `getConfiguration` returns, in order. Later entries win.
 1. `@eslint/js` recommended.
 2. Node's globals, for `.js`, `.mjs` and `.cjs` files.
 3. `eslint-plugin-import-x` recommended, with its TypeScript settings and resolver.
-4. `eslint-plugin-react` recommended and `jsx-runtime`, `eslint-plugin-jsx-a11y` recommended, the two `eslint-plugin-react-hooks` rules, and the `eslint-plugin-react-refresh` rule.
+4. `eslint-plugin-react` recommended and `jsx-runtime`, `eslint-plugin-jsx-a11y` recommended, the two `eslint-plugin-react-hooks` rules, and the `eslint-plugin-react-refresh` rule. The React version is set to `detect`, or `eslint-plugin-react` prints a warning.
 5. typescript-eslint recommended, with its parser, for `**/*.{ts,tsx}`.
 6. The LaunchWare entry, with the house rules and browser globals, for `**/*.{ts,tsx}`.
 
@@ -70,11 +70,11 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 - [x] A missing effect dependency is an error
 - [x] No React Compiler rule is enabled
 - [x] A file that exports a component and a helper function is an error
-- [ ] An image without alternative text is still reported
-- [ ] The house rules behave as they did before
-- [ ] No formatting rule, such as quote style or indentation, is reported
+- [x] An image without alternative text is still reported
+- [x] The house rules behave as they did before
+- [x] No formatting rule, such as quote style or indentation, is reported
 - [x] A build script can use `process` and `console`
-- [ ] The package no longer uses Airbnb's config
+- [x] The package no longer uses Airbnb's config
 
 **Spec changes applied:** Base ruleset (MODIFIED), React Hooks (ADDED), React Refresh (ADDED), Globals in JavaScript files (ADDED).
 

@@ -18,10 +18,11 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 1. ESLint's recommended rules, from `@eslint/js`.
 2. Node's globals, for `.js`, `.mjs` and `.cjs` files.
-3. Airbnb's config, translated by `FlatCompat` from `@eslint/eslintrc`. This becomes 15 entries, which register the `import`, `react` and `jsx-a11y` plugins.
-4. The two long-standing `eslint-plugin-react-hooks` rules, as errors.
-5. The `eslint-plugin-react-refresh` rule, as an error.
-6. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules, browser globals and parser options.
+3. The recommended config of `eslint-plugin-import-x`.
+4. The recommended and `jsx-runtime` configs of `eslint-plugin-react`, with the React version detected from the project, and the recommended config of `eslint-plugin-jsx-a11y`.
+5. The two long-standing `eslint-plugin-react-hooks` rules, as errors.
+6. The `eslint-plugin-react-refresh` rule, as an error.
+7. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules, browser globals and parser options.
 
 No parser is set, so ESLint uses its default, Espree.
 
@@ -41,7 +42,7 @@ Started by hand. It installs dependencies, builds, runs the tests, publishes to 
 
 - **Function:** `getConfiguration({ tsconfigRootDirectory, project, allowDefaultProject })` returns `{ meta: { name, version }, configs: { recommended } }`. Behavior is in the [capability spec](../product/capabilities/react-lint-configuration.md).
 - **Entry points:** the `exports` field in `package.json` maps `import` to the ES module and `require` to the CommonJS file. Only `import` works. Node treats the CommonJS file as an ES module because the package sets `"type": "module"`, so `require` throws.
-- **Peer dependencies:** consumers provide ESLint, TypeScript, and the Airbnb config and plugins listed in `package.json`. The React Hooks and React Refresh plugins are regular dependencies.
+- **Peer dependencies:** consumers provide ESLint, TypeScript, and the other packages listed under `peerDependencies` in `package.json`. The import, React, accessibility, Hooks and React Refresh plugins are regular dependencies.
 
 ## Invariants
 

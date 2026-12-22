@@ -30,6 +30,10 @@ const lintFixture = async (fixture: string) => {
   return result.messages
 }
 
+/** The names of every rule reported for one fixture. */
+export const reportedRules = async (fixture: string) =>
+  (await lintFixture(fixture)).map(({ ruleId }) => ruleId)
+
 const messagesForRule = async (fixture: string, rule: string) => {
   // A rule that is not in the configuration is never reported. Without this check, a test that
   // expects a rule not to be reported would still pass after the rule is renamed or removed.
