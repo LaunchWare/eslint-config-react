@@ -12,10 +12,10 @@ const fixturesIn = (directory: string) =>
 
 describe("import order", () => {
   test.each(fixturesIn("importOrder/correct"))("accepts %s", async (fixture) => {
-    expect(await reportsRule(fixture, "import/order")).toBe(false)
+    expect(await reportsRule(fixture, "import-x/order")).toBe(false)
   })
 
   test.each(fixturesIn("importOrder/incorrect"))("reports %s", async (fixture) => {
-    expect(await reportsRule(fixture, "import/order")).toBe(true)
+    expect(await reportsRule(fixture, "import-x/order")).toBe(true)
   })
 })
