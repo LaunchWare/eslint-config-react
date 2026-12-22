@@ -21,6 +21,7 @@ This release supports Node 22.12 or later, ESLint 9.7 or later 9.x, and TypeScri
 - `react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps` and `react-refresh/only-export-components` are on, as errors.
 - `.ts` and `.tsx` files are linted wherever they are, not only under `src/`. Generated files are included, so add your own `ignores` entry for them.
 - Node 20 is no longer supported.
+- ESLint 9.0 to 9.6 are no longer supported.
 
 ### Added
 
