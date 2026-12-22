@@ -19,12 +19,30 @@ import { getConfiguration } from "@launchware/eslint-config-react"
 
 const launchware = getConfiguration({
   // the directory that contains your tsconfig.json
-  tsconfigRootDirectory: import.meta.dirname,
+  tsconfigRootDir: import.meta.dirname,
 })
 
 export default [
   // ... existing ESLint configs
   ...launchware.configs.recommended,
+]
+```
+
+Imports are resolved with the path aliases in that directory's `tsconfig.json`. If the packages in a repository have aliases of their own, list every TypeScript config file with `project`. Paths and globs are relative to `tsconfigRootDir`:
+
+```javascript
+const launchware = getConfiguration({
+  tsconfigRootDir: import.meta.dirname,
+  project: ["tsconfig.json", "packages/*/tsconfig.json"],
+})
+```
+
+Every `.ts` and `.tsx` file in the project is linted, generated ones included. To leave some out, add an entry that has only `ignores`:
+
+```javascript
+export default [
+  ...launchware.configs.recommended,
+  { ignores: ["**/dist/", "**/*.gen.ts"] },
 ]
 ```
 

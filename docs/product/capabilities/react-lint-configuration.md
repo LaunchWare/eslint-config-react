@@ -8,21 +8,27 @@ The configuration is an ESLint flat config array: a base ruleset followed by Lau
 
 ### Requirement: Configuration function
 
-The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDirectory` (required), `project` and `allowDefaultProject`, and pass them on as parser options. ESLint's default parser, which the configuration uses, ignores them.
+The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDir` (required), the directory that holds the project's `tsconfig.json`, and `project`, the path or paths of the TypeScript config files used to resolve imports. It SHALL throw an error that names the file when a path without glob characters does not exist.
 
 #### Scenario: Adding the configuration to a project
 
-- **Given** an ES module ESLint config file that imports `getConfiguration`
+- **Given** an ESLint config file that loads `getConfiguration`
 - **When** it calls the function with its root directory and spreads `configs.recommended` into its exported array
 - **Then** ESLint applies the shared rules to the project
 
+#### Scenario: A mistyped project path
+
+- **Given** an ESLint config file that sets `project` to a file that does not exist
+- **When** ESLint loads it
+- **Then** it stops with an error that names the missing file
+
 ### Requirement: Linted files
 
-The house rules SHALL apply to `.ts` and `.tsx` files under `src/`, relative to the project's ESLint config file. The base ruleset SHALL apply to those files and to every `.js`, `.mjs` and `.cjs` file.
+The house rules SHALL apply to every `.ts` and `.tsx` file in the project. The base ruleset SHALL apply to those files and to every `.js`, `.mjs` and `.cjs` file.
 
-#### Scenario: A component under src
+#### Scenario: A component in a nested package
 
-- **Given** a component in `src/Button.tsx`
+- **Given** a file `packages/web/src/Button.tsx` and a config file at the repository root
 - **When** ESLint runs
 - **Then** the file is checked against the base ruleset and the house rules
 
@@ -31,12 +37,6 @@ The house rules SHALL apply to `.ts` and `.tsx` files under `src/`, relative to 
 - **Given** a file `scripts/build.js`
 - **When** ESLint runs
 - **Then** the file is checked against the base ruleset only
-
-#### Scenario: A TypeScript file outside src
-
-- **Given** a file `packages/web/src/Button.tsx` and a config file at the repository root
-- **When** ESLint runs with no other matching entry
-- **Then** the file is not linted
 
 ### Requirement: Base ruleset
 
@@ -88,7 +88,7 @@ In files the house rules apply to, JSX SHALL be reported unless the file extensi
 
 - **Given** a file `src/button.ts` that contains JSX
 - **When** ESLint runs
-- **Then** it reports `react/jsx-filename-extension`
+- **Then** it reports a parsing error
 
 ### Requirement: Accessibility
 
@@ -135,3 +135,99 @@ The configuration SHALL report, as an error, files whose exports stop React Refr
 - **Given** a `.tsx` file that exports both a component and a helper function
 - **When** ESLint runs
 - **Then** it reports `react-refresh/only-export-components`
+
+### Requirement: Import resolution
+
+The configuration SHALL resolve imports the way TypeScript does, including path aliases, and report imports that do not resolve. It SHALL NOT report missing named or default exports, in TypeScript or JavaScript files.
+
+#### Scenario: A path alias
+
+- **Given** a `tsconfig.json` that maps `@/*` to `src/*`
+- **When** a file imports `@/user` and `src/user.ts` exists
+- **Then** ESLint does not report the import
+
+#### Scenario: A default import that TypeScript allows
+
+- **Given** a `.tsx` or `.js` file that imports `React` from `react`, and a root `tsconfig.json` that does not set `esModuleInterop`
+- **When** ESLint runs
+- **Then** it does not report `import-x/default`
+
+### Requirement: TypeScript syntax
+
+The configuration SHALL parse TypeScript syntax in `.ts` and `.tsx` files. It SHALL NOT enable rules that need type information.
+
+#### Scenario: A type declaration
+
+- **Given** a file `src/user.ts` that declares a type and uses it in a function signature
+- **When** ESLint runs
+- **Then** it reports no parsing error
+
+#### Scenario: A file outside every tsconfig.json
+
+- **Given** a `.ts` file that no `tsconfig.json` includes
+- **When** ESLint runs
+- **Then** the file is linted like any other
+
+### Requirement: TypeScript rules
+
+The configuration SHALL enforce typescript-eslint's recommended rules in `.ts` and `.tsx` files, except where a house rule differs. It SHALL NOT apply them to other files.
+
+#### Scenario: An explicit any
+
+- **Given** a `.ts` file that declares a parameter of type `any`
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-explicit-any`
+
+#### Scenario: A CommonJS script
+
+- **Given** a file `scripts/build.cjs` that calls `require("node:path")`
+- **When** ESLint runs
+- **Then** it does not report `@typescript-eslint/no-require-imports`
+
+### Requirement: Valid TypeScript
+
+The configuration SHALL NOT report a type name as an undefined variable, or function overloads as redeclarations, in `.ts` and `.tsx` files.
+
+#### Scenario: A global type
+
+- **Given** a `.ts` file that declares a parameter of type `NodeJS.Timeout`
+- **When** ESLint runs
+- **Then** it does not report `NodeJS` as undefined
+
+#### Scenario: Function overloads
+
+- **Given** a `.ts` file that declares two overloads of `format` and then its implementation
+- **When** ESLint runs
+- **Then** it does not report `format` as already defined
+
+### Requirement: Unused variables
+
+The configuration SHALL report unused variables in `.ts` and `.tsx` files, and SHALL count use in a type as use.
+
+#### Scenario: An unused variable
+
+- **Given** a `.ts` file that declares a variable and never uses it
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-unused-vars`, and does not also report `no-unused-vars`
+
+#### Scenario: An import used only as a type
+
+- **Given** a `.ts` file that imports a type and uses it only in a function signature
+- **When** ESLint runs
+- **Then** it does not report the import as unused
+
+### Requirement: Ignored files
+
+The configuration SHALL NOT ignore any files itself. Files a project ignores in its own ESLint config file SHALL stay ignored.
+
+#### Scenario: A generated file
+
+- **Given** a generated file `src/routeTree.gen.ts` and a project that does not ignore it
+- **When** ESLint runs
+- **Then** the file is linted like any other
+
+#### Scenario: A generated file the project ignores
+
+- **Given** a project whose ESLint config file has an entry with only `ignores: ["**/*.gen.ts"]`
+- **When** ESLint runs
+- **Then** `src/routeTree.gen.ts` is not linted
