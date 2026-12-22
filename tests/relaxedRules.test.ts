@@ -2,8 +2,6 @@ import { describe, expect, test } from "vitest"
 
 import { reportsRule } from "./reportsRule.js"
 
-// The import cycle and the default imports go through a JavaScript module, because the import
-// plugin does not look inside TypeScript modules.
 describe("relaxed rules", () => {
   test.each([
     ["variable shadowing", "shadowing.tsx", "no-shadow"],

@@ -18,13 +18,14 @@ Current state only. Rationale lives in [decisions](../decisions/); planned work 
 
 1. ESLint's recommended rules, from `@eslint/js`.
 2. Node's globals, for `.js`, `.mjs` and `.cjs` files.
-3. The recommended config of `eslint-plugin-import-x`.
+3. The recommended config of `eslint-plugin-import-x`, and settings that give it a TypeScript parser and resolver. The resolver finds path aliases in the TypeScript config files named by `project`.
 4. The recommended and `jsx-runtime` configs of `eslint-plugin-react`, with the React version detected from the project, and the recommended config of `eslint-plugin-jsx-a11y`.
 5. The two long-standing `eslint-plugin-react-hooks` rules, as errors.
 6. The `eslint-plugin-react-refresh` rule, as an error.
-7. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules, browser globals and parser options.
+7. One entry named `@launchware/eslint-config-react/typescript`, for the same files as the next. It turns off the import rules that TypeScript makes redundant.
+8. One entry named `@launchware/eslint-config-react/react`, limited to `src/**/*.ts` and `src/**/*.tsx`. It holds the house rules, browser globals and parser options.
 
-No parser is set, so ESLint uses its default, Espree.
+No parser is set for linted files, so ESLint uses its default, Espree.
 
 ### Build (`rollup.config.mjs`)
 
@@ -40,9 +41,9 @@ Started by hand. It installs dependencies, builds, runs the tests, publishes to 
 
 ## Contracts
 
-- **Function:** `getConfiguration({ tsconfigRootDirectory, project, allowDefaultProject })` returns `{ meta: { name, version }, configs: { recommended } }`. Behavior is in the [capability spec](../product/capabilities/react-lint-configuration.md).
+- **Function:** `getConfiguration({ tsconfigRootDir, project })` returns `{ meta: { name, version }, configs: { recommended } }`. Behavior is in the [capability spec](../product/capabilities/react-lint-configuration.md).
 - **Entry points:** the `exports` field in `package.json` maps `import` to the ES module and `require` to the CommonJS file. Only `import` works. Node treats the CommonJS file as an ES module because the package sets `"type": "module"`, so `require` throws.
-- **Peer dependencies:** consumers provide ESLint, TypeScript, and the other packages listed under `peerDependencies` in `package.json`. The import, React, accessibility, Hooks and React Refresh plugins are regular dependencies.
+- **Peer dependencies:** consumers provide ESLint, TypeScript, and the other packages listed under `peerDependencies` in `package.json`. The plugins, `typescript-eslint` and the import resolver are regular dependencies.
 
 ## Invariants
 

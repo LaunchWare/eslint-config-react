@@ -19,13 +19,22 @@ import { getConfiguration } from "@launchware/eslint-config-react"
 
 const launchware = getConfiguration({
   // the directory that contains your tsconfig.json
-  tsconfigRootDirectory: import.meta.dirname,
+  tsconfigRootDir: import.meta.dirname,
 })
 
 export default [
   // ... existing ESLint configs
   ...launchware.configs.recommended,
 ]
+```
+
+Imports are resolved with the path aliases in that directory's `tsconfig.json`. If the packages in a repository have aliases of their own, list every TypeScript config file with `project`. Paths and globs are relative to `tsconfigRootDir`:
+
+```javascript
+const launchware = getConfiguration({
+  tsconfigRootDir: import.meta.dirname,
+  project: ["tsconfig.json", "packages/*/tsconfig.json"],
+})
 ```
 
 The package must be loaded with `import`. Loading it with `require` does not work in 0.2.0.

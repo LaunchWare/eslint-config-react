@@ -8,11 +8,11 @@ The configuration is an ESLint flat config array: a base ruleset followed by Lau
 
 ### Requirement: Configuration function
 
-The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDirectory` (required), `project` and `allowDefaultProject`, and pass them on as parser options. ESLint's default parser, which the configuration uses, ignores them.
+The package SHALL export a function, `getConfiguration`, that returns an object whose `configs.recommended` is an ESLint flat config array. It SHALL accept `tsconfigRootDir` (required), the directory that holds the project's `tsconfig.json`, and `project`, the path or paths of the TypeScript config files used to resolve imports.
 
 #### Scenario: Adding the configuration to a project
 
-- **Given** an ES module ESLint config file that imports `getConfiguration`
+- **Given** an ESLint config file that loads `getConfiguration`
 - **When** it calls the function with its root directory and spreads `configs.recommended` into its exported array
 - **Then** ESLint applies the shared rules to the project
 
@@ -135,3 +135,19 @@ The configuration SHALL report, as an error, files whose exports stop React Refr
 - **Given** a `.tsx` file that exports both a component and a helper function
 - **When** ESLint runs
 - **Then** it reports `react-refresh/only-export-components`
+
+### Requirement: Import resolution
+
+The configuration SHALL resolve imports the way TypeScript does, including path aliases, and report imports that do not resolve. In files the house rules apply to, it SHALL leave missing named and default exports to TypeScript.
+
+#### Scenario: A path alias
+
+- **Given** a `tsconfig.json` that maps `@/*` to `src/*`
+- **When** a file imports `@/user` and `src/user.ts` exists
+- **Then** ESLint does not report the import
+
+#### Scenario: A default import that TypeScript allows
+
+- **Given** a `.tsx` file that imports `React` from `react`, and a root `tsconfig.json` that does not set `esModuleInterop`
+- **When** ESLint runs
+- **Then** it does not report `import-x/default`

@@ -11,7 +11,8 @@
 - **No project service:** only rules that need type information use it, and [there are none](../../decisions/20250522-type-checking-left-to-typescript.md). The two remaining options only tell the import resolver where to find path aliases. This departs from issue 1, which asks for the same options as `eslint-config-node`.
 - **React Hooks and React Refresh:** only `react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps` and `react-refresh/only-export-components`, all as errors. The Hooks plugin's recommended preset also includes React Compiler rules, which this change leaves out.
 - **typescript-eslint's rules:** its recommended rules are limited to `.ts` and `.tsx` files. Its own entries have no such limit, and one of them also matches `.mts` and `.cts` files, which would make ESLint lint them.
-- **Import plugin:** `eslint-plugin-import-x` with the TypeScript resolver. Rule names change from `import/` to `import-x/`.
+- **Import plugin:** `eslint-plugin-import-x` with the TypeScript resolver. Rule names change from `import/` to `import-x/`. The parser and resolver are passed to it as objects, because pnpm projects cannot look them up by name.
+- **Missing exports are left to TypeScript:** `import-x/named` and `import-x/default` are off in `.ts` and `.tsx` files. The default rule rejects `import React from "react"` when the root `tsconfig.json` does not set `esModuleInterop`, as in a new Vite project.
 - **`eslint-config-prettier` is dropped:** nothing uses it, and the new base has no formatting rules for it to turn off. This departs from issue 1, which lists it as a peer.
 - **Node versions:** `>=22.12.0`, declared in `engines`. Node 20 reached its end of life in April 2026, and Vitest 5, which runs the tests, does not support it. `eslint-plugin-react-refresh` 0.5 is only an ES module, and Node 22 before 22.12 cannot `require` one.
 - **Test seam:** the built package, loaded by its own name. Tests run ESLint on fixture files with the array `getConfiguration` returns, and check what it reports. The runner is Vitest.
@@ -94,7 +95,7 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 - [ ] Global types and function overloads are not reported
 - [ ] An explicit `any` is reported in a TypeScript file, and `require` is not reported in a `.cjs` file
 - [ ] An unused variable is reported once, and a type used only in a signature is not reported
-- [ ] An import through a `tsconfig.json` path alias resolves, and an import that does not exist is reported
+- [x] An import through a `tsconfig.json` path alias resolves, and an import that does not exist is reported
 - [ ] A file that no `tsconfig.json` includes is linted without an error
 - [ ] JSX in a `.ts` file is reported as a parsing error
 - [ ] A component in `packages/web/src/` is linted from a config file at the repository root

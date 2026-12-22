@@ -84,13 +84,19 @@ The configuration SHALL NOT report a type name as an undefined variable, or func
 
 ### ADDED Requirement: Import resolution
 
-The configuration SHALL resolve imports the way TypeScript does, including path aliases, and report imports that do not resolve.
+The configuration SHALL resolve imports the way TypeScript does, including path aliases, and report imports that do not resolve. In files the house rules apply to, it SHALL leave missing named and default exports to TypeScript.
 
 #### Scenario: A path alias
 
 - **Given** a `tsconfig.json` that maps `@/*` to `src/*`
 - **When** a file imports `@/user` and `src/user.ts` exists
 - **Then** ESLint does not report the import
+
+#### Scenario: A default import that TypeScript allows
+
+- **Given** a `.tsx` file that imports `React` from `react`, and a root `tsconfig.json` that does not set `esModuleInterop`
+- **When** ESLint runs
+- **Then** it does not report `import-x/default`
 
 ### ADDED Requirement: Unused variables
 
