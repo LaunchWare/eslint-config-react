@@ -46,7 +46,15 @@ export default [
 ]
 ```
 
-The package must be loaded with `import`. Loading it with `require` does not work in 0.2.0.
+In a CommonJS config file, such as `eslint.config.cjs`, load the package with `require`:
+
+```javascript
+const { getConfiguration } = require("@launchware/eslint-config-react")
+
+const launchware = getConfiguration({ tsconfigRootDir: __dirname })
+
+module.exports = [...launchware.configs.recommended]
+```
 
 ## Documentation
 

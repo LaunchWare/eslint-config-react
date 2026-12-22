@@ -116,8 +116,8 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 
 #### Acceptance Criteria
 
-- [ ] A CommonJS ESLint config file can load the package and lint a project
-- [ ] `import` still works
+- [x] A CommonJS ESLint config file can load the package and lint a project
+- [x] `import` still works
 
 **Spec changes applied:** Module systems (ADDED).
 
