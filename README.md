@@ -70,7 +70,7 @@ module.exports = [...launchware.configs.recommended]
 
 ### Cannot redefine plugin
 
-ESLint stops with an error such as `Cannot redefine plugin "react-hooks"` when your config file registers a plugin that this package already registers, and the two come from different installed copies.
+ESLint stops with an error such as `Cannot redefine plugin "react-hooks"` when your config file registers a plugin that this package already registers, and the two are different objects. Usually, they come from two installed copies of the plugin.
 
 If you register the plugin yourself, remove its import and its `plugins` entry. You can still change its rules:
 
@@ -84,6 +84,22 @@ export default [
 Limit `@typescript-eslint` rules to `files: ["**/*.{ts,tsx}"]`, the only files that plugin is registered for.
 
 If another shared config registers it, both have to use the same installed version. Run `pnpm why eslint-plugin-react-hooks` or `npm ls eslint-plugin-react-hooks` to see which versions are installed, then update the older one.
+
+`eslint-plugin-jsx-a11y` and `eslint-plugin-react-refresh` can cause the error even with one installed copy, because their default export is not the object their own configs register. If you maintain the other config, register that object instead:
+
+```javascript
+import a11yPlugin from "eslint-plugin-jsx-a11y"
+import { reactRefresh } from "eslint-plugin-react-refresh"
+
+export default [
+  {
+    plugins: {
+      "jsx-a11y": a11yPlugin.flatConfigs.recommended.plugins["jsx-a11y"],
+      "react-refresh": reactRefresh.plugin,
+    },
+  },
+]
+```
 
 ## Documentation
 
