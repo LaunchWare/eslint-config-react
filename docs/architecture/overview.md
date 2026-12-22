@@ -33,7 +33,7 @@ JavaScript files are parsed by ESLint's default parser, Espree.
 
 ### Release (`.github/workflows/release.yml`)
 
-Started by hand. It has two jobs:
+Started by hand, on `main`. On any other branch, both jobs are skipped. It has two jobs:
 
 1. **Test and Pack** installs dependencies, builds, runs the tests, packs the package and runs the install check. It also takes the release notes from the section of `CHANGELOG.md` for the version in `package.json`, and fails if there is none.
 2. **Publish** runs only if the first job passes. It publishes the packed file to npm and creates a GitHub release named after the version.

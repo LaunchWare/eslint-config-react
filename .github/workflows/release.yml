@@ -7,6 +7,8 @@ jobs:
   # Runs code from other packages, so it has no permission to publish
   package:
     name: Test and Pack
+    # The Publish job needs this one, so it is skipped too
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
