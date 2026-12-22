@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest"
 
-import { reportsRule } from "./reportsRule.js"
+import { parsingError, reportsRule } from "./reportsRule.js"
 
 describe("JSX file names", () => {
-  test("reports JSX in a .ts file", async () => {
-    expect(await reportsRule("jsxFileNames/JsxInTs.ts", "react/jsx-filename-extension")).toBe(true)
+  test("reports JSX in a .ts file as a parsing error", async () => {
+    expect(await parsingError("jsxFileNames/JsxInTs.ts")).toContain("Parsing error")
   })
 
   test("accepts JSX in a .tsx file", async () => {

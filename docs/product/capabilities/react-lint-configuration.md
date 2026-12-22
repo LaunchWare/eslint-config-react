@@ -88,7 +88,7 @@ In files the house rules apply to, JSX SHALL be reported unless the file extensi
 
 - **Given** a file `src/button.ts` that contains JSX
 - **When** ESLint runs
-- **Then** it reports `react/jsx-filename-extension`
+- **Then** it reports a parsing error
 
 ### Requirement: Accessibility
 
@@ -151,3 +151,67 @@ The configuration SHALL resolve imports the way TypeScript does, including path 
 - **Given** a `.tsx` file that imports `React` from `react`, and a root `tsconfig.json` that does not set `esModuleInterop`
 - **When** ESLint runs
 - **Then** it does not report `import-x/default`
+
+### Requirement: TypeScript syntax
+
+The configuration SHALL parse TypeScript syntax in `.ts` and `.tsx` files. It SHALL NOT enable rules that need type information.
+
+#### Scenario: A type declaration
+
+- **Given** a file `src/user.ts` that declares a type and uses it in a function signature
+- **When** ESLint runs
+- **Then** it reports no parsing error
+
+#### Scenario: A file outside every tsconfig.json
+
+- **Given** a `.ts` file that no `tsconfig.json` includes
+- **When** ESLint runs
+- **Then** the file is linted like any other
+
+### Requirement: TypeScript rules
+
+The configuration SHALL enforce typescript-eslint's recommended rules in `.ts` and `.tsx` files, except where a house rule differs. It SHALL NOT apply them to other files.
+
+#### Scenario: An explicit any
+
+- **Given** a `.ts` file that declares a parameter of type `any`
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-explicit-any`
+
+#### Scenario: A CommonJS script
+
+- **Given** a file `scripts/build.cjs` that calls `require("node:path")`
+- **When** ESLint runs
+- **Then** it does not report `@typescript-eslint/no-require-imports`
+
+### Requirement: Valid TypeScript
+
+The configuration SHALL NOT report a type name as an undefined variable, or function overloads as redeclarations, in `.ts` and `.tsx` files.
+
+#### Scenario: A global type
+
+- **Given** a `.ts` file that declares a parameter of type `NodeJS.Timeout`
+- **When** ESLint runs
+- **Then** it does not report `NodeJS` as undefined
+
+#### Scenario: Function overloads
+
+- **Given** a `.ts` file that declares two overloads of `format` and then its implementation
+- **When** ESLint runs
+- **Then** it does not report `format` as already defined
+
+### Requirement: Unused variables
+
+The configuration SHALL report unused variables in `.ts` and `.tsx` files, and SHALL count use in a type as use.
+
+#### Scenario: An unused variable
+
+- **Given** a `.ts` file that declares a variable and never uses it
+- **When** ESLint runs
+- **Then** it reports `@typescript-eslint/no-unused-vars`, and does not also report `no-unused-vars`
+
+#### Scenario: An import used only as a type
+
+- **Given** a `.ts` file that imports a type and uses it only in a function signature
+- **When** ESLint runs
+- **Then** it does not report the import as unused

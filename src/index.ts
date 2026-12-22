@@ -82,11 +82,16 @@ export const getConfiguration = ({
       rules: { "react-refresh/only-export-components": "error" },
     },
 
+    // typescript-eslint's own entries also match other files. `files` here replaces their patterns.
+    // Without tsconfigRootDir, its parser can stop when one process lints several packages.
+    //
     // TypeScript reports a missing named or default import itself, and the default rule rejects
     // imports that TypeScript accepts, such as `import React from "react"`.
     {
       name: "@launchware/eslint-config-react/typescript",
       files: ["src/**/*.ts", "src/**/*.tsx"],
+      extends: [tsEslint.configs.recommended],
+      languageOptions: { parserOptions: { tsconfigRootDir } },
       rules: {
         "import-x/named": "off",
         "import-x/default": "off",
@@ -98,10 +103,6 @@ export const getConfiguration = ({
       files: ["src/**/*.ts", "src/**/*.tsx"],
       languageOptions: {
         globals: globals.browser,
-        parserOptions: {
-          tsconfigRootDir,
-          ecmaFeatures: { jsx: true },
-        },
       },
       rules: {
         // General best practices
@@ -109,9 +110,6 @@ export const getConfiguration = ({
         "no-use-before-define": "off",
         "no-underscore-dangle": "off",
         semi: "off",
-
-        // TypeScript-specific
-        //"@typescript-eslint/no-unused-vars": ["error"],
 
         // React-specific
         "react/prop-types": "off",

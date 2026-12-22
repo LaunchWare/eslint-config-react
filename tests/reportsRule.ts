@@ -2,7 +2,7 @@ import path from "node:path"
 
 import { ESLint } from "eslint"
 
-const fixturesDirectory = path.join(import.meta.dirname, "fixtures")
+export const fixturesDirectory = path.join(import.meta.dirname, "fixtures")
 export const sourceDirectory = path.join(fixturesDirectory, "src")
 
 // The fixtures are a small project of their own. Its config file loads this package by name, so
@@ -34,6 +34,12 @@ const lintFixture = async (fixture: string, eslint = rootEslint) => {
   }
 
   return result.messages
+}
+
+/** The message ESLint gives when it cannot parse one fixture, or undefined if it can. */
+export const parsingError = async (fixture: string) => {
+  const [result] = await rootEslint.lintFiles([path.join(sourceDirectory, fixture)])
+  return result.messages.find(({ fatal }) => fatal)?.message
 }
 
 /** The names of every rule reported for one fixture. */

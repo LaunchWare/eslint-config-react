@@ -8,7 +8,7 @@
 - **Dependencies:** [the plugins are regular dependencies](../../decisions/20261221-plugins-as-regular-dependencies.md). `eslint` ^9.7 and `typescript` >=5.6 <6.1 are the only peers. `typescript-eslint` is at ^8.56.
 - **No dependency on `eslint-config-node`:** [this package uses the plugins directly](../../decisions/20261221-no-dependency-on-eslint-config-node.md).
 - **Options:** `getConfiguration({ tsconfigRootDir, project })`. `tsconfigRootDirectory` is renamed to match `eslint-config-node` and typescript-eslint. `allowDefaultProject` is removed.
-- **No project service:** only rules that need type information use it, and [there are none](../../decisions/20250522-type-checking-left-to-typescript.md). The two remaining options only tell the import resolver where to find path aliases. This departs from issue 1, which asks for the same options as `eslint-config-node`.
+- **No project service:** only rules that need type information use it, and [there are none](../../decisions/20250522-type-checking-left-to-typescript.md). The two remaining options tell the import resolver where to find path aliases. `tsconfigRootDir` also goes to the TypeScript parser, which otherwise stops when one process, such as an editor, lints several packages whose config files use `typescript-eslint`. This departs from issue 1, which asks for the same options as `eslint-config-node`.
 - **React Hooks and React Refresh:** only `react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps` and `react-refresh/only-export-components`, all as errors. The Hooks plugin's recommended preset also includes React Compiler rules, which this change leaves out.
 - **typescript-eslint's rules:** its recommended rules are limited to `.ts` and `.tsx` files. Its own entries have no such limit, and one of them also matches `.mts` and `.cts` files, which would make ESLint lint them.
 - **Import plugin:** `eslint-plugin-import-x` with the TypeScript resolver. Rule names change from `import/` to `import-x/`. The parser and resolver are passed to it as objects, because pnpm projects cannot look them up by name.
@@ -91,13 +91,13 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 
 #### Acceptance Criteria
 
-- [ ] Type declarations, annotations and generics are accepted in `.ts` and `.tsx` files
-- [ ] Global types and function overloads are not reported
-- [ ] An explicit `any` is reported in a TypeScript file, and `require` is not reported in a `.cjs` file
-- [ ] An unused variable is reported once, and a type used only in a signature is not reported
+- [x] Type declarations, annotations and generics are accepted in `.ts` and `.tsx` files
+- [x] Global types and function overloads are not reported
+- [x] An explicit `any` is reported in a TypeScript file, and `require` is not reported in a `.cjs` file
+- [x] An unused variable is reported once, and a type used only in a signature is not reported
 - [x] An import through a `tsconfig.json` path alias resolves, and an import that does not exist is reported
 - [ ] A file that no `tsconfig.json` includes is linted without an error
-- [ ] JSX in a `.ts` file is reported as a parsing error
+- [x] JSX in a `.ts` file is reported as a parsing error
 - [ ] A component in `packages/web/src/` is linted from a config file at the repository root
 - [ ] A file the project ignores is not linted, and the README shows how to ignore generated files
 
