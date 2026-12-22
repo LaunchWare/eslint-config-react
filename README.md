@@ -66,6 +66,25 @@ const launchware = getConfiguration({ tsconfigRootDir: __dirname })
 module.exports = [...launchware.configs.recommended]
 ```
 
+## Troubleshooting
+
+### Cannot redefine plugin
+
+ESLint stops with an error such as `Cannot redefine plugin "react-hooks"` when your config file registers a plugin that this package already registers, and the two come from different installed copies.
+
+If you register the plugin yourself, remove its import and its `plugins` entry. You can still change its rules:
+
+```javascript
+export default [
+  ...launchware.configs.recommended,
+  { rules: { "react-hooks/exhaustive-deps": "off" } },
+]
+```
+
+Limit `@typescript-eslint` rules to `files: ["**/*.{ts,tsx}"]`, the only files that plugin is registered for.
+
+If another shared config registers it, both have to use the same installed version. Run `pnpm why eslint-plugin-react-hooks` or `npm ls eslint-plugin-react-hooks` to see which versions are installed, then update the older one.
+
 ## Documentation
 
 - [Product overview](docs/product/overview.md): what the package does, and its known limitations

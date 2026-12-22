@@ -139,7 +139,7 @@ Import rules move to the `import-x/` prefix here. Files that use TypeScript synt
 - [x] The package does not list itself as a dependency
 - [x] The package declares the Node versions it supports: `>=22.12.0`
 - [x] The README shows which versions of ESLint and TypeScript to install
-- [ ] The README explains the "Cannot redefine plugin" error and how to fix it
+- [x] The README explains the "Cannot redefine plugin" error and how to fix it
 
 **Spec changes applied:** Installation (ADDED).
 
